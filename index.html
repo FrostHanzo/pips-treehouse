@@ -1722,14 +1722,14 @@ $('#bgfx').innerHTML=Array.from({length:26},(_,i)=>`<span style="left:${(i*37+rn
 {const b=$('#buddy'),sv=b.querySelector('svg');let tx=innerWidth-90,ty=innerHeight-100,x=tx,y=ty,idle=0,face=1,lastMove=Date.now();
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let mode='follow';try{mode=localStorage.getItem('pipBuddy')||'follow'}catch(e){}
-const home=()=>{const s=(typeof OWL!=='undefined'&&OWL.size)||58;tx=innerWidth-s-14;ty=innerHeight-s*1.15-14};
+const home=()=>{const w=b.offsetWidth||58,hh=b.offsetHeight||67,vw=document.documentElement.clientWidth||innerWidth,vh=document.documentElement.clientHeight||innerHeight;tx=vw-w-14;ty=vh-hh-14};
 const aim=(cx,cy)=>{if(mode==='stay')return;tx=cx+18;ty=cy+14;lastMove=Date.now()};
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')aim(e.clientX,e.clientY)},{passive:true});
 addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')aim(e.clientX-50,e.clientY-90)},{passive:true});
 addEventListener('resize',()=>{if(mode==='stay')home()});
 window.setBuddyMode=m=>{mode=m;try{localStorage.setItem('pipBuddy',m)}catch(e){}if(m==='stay')home();document.querySelectorAll('.bud').forEach(b=>{const on=b.dataset.bud===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})};
 if(mode==='stay')home();setTimeout(()=>window.setBuddyMode(mode),0);
-let lastP=0;const tick=()=>{const dx=tx-x,dy=ty-y,dist=Math.hypot(dx,dy);const k=calm?1:({calm:.05,normal:.09,zippy:.18}[OWL.speed]||.09);x+=dx*k;y+=dy*k;
+let lastP=0;const tick=()=>{if(mode==='stay')home();const dx=tx-x,dy=ty-y,dist=Math.hypot(dx,dy);const k=calm?1:({calm:.05,normal:.09,zippy:.18}[OWL.speed]||.09);x+=dx*k;y+=dy*k;
 const tr=TRAILS[OWL.trail];if(tr&&!calm&&dist>14&&Date.now()-lastP>55){lastP=Date.now();const p=document.createElement('span');p.className='trailp';p.textContent=pick(tr);const sz=OWL.size;p.style.left=(x+sz*.2+rnd(sz*.5))+'px';p.style.top=(y+sz*.7)+'px';p.style.setProperty('--tx',(rnd(30)-15)+'px');p.style.setProperty('--ty',(10+rnd(25))+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),950)}
 if(Math.abs(dx)>2)face=dx<0?-1:1;const tilt=Math.max(-18,Math.min(18,dx*.12));
 b.classList.toggle('fly',dist>6&&!calm);b.classList.toggle('sleep',Date.now()-lastMove>8000);
