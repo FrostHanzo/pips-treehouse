@@ -467,6 +467,39 @@ body.talking .narr .narro,body.talking .ovowl{animation:owltalk .5s ease-in-out 
 .sl-tile.pic{background-color:#fff}.sl-tile.pic i{position:absolute;left:4px;top:2px;font:800 13px Nunito,sans-serif;font-style:normal;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;padding:0 5px}
 .sl-tile.blank{background:transparent}.sl-grid.won .sl-tile i{display:none}.sl-grid.won{gap:0}.sl-grid.won .sl-tile{border-radius:0}
 .sl-goal{display:block;width:120px;height:120px;margin:0 auto;border-radius:10px;border:3px solid var(--line)}
+
+/* regular calendar in the CVI look (uses the CVI settings) */
+body.cvical-on #bgfx{display:none!important}
+#calendar.cvical{background:var(--cvbg,#000)!important;color:var(--cvfg,#fff)}
+#calendar.cvical h2,#calendar.cvical>.wrap>p{color:var(--cvfg,#fff)}
+#calendar.cvical .calbox,#calendar.cvical .card{background:var(--cvbg,#000);border:3px solid var(--cvline,#555);color:var(--cvtxt,#fff)}
+#calendar.cvical .calhead h3,#calendar.cvical .card h4{color:var(--cvkey,var(--cv));-webkit-text-stroke:var(--cvow,0) var(--cvo,transparent);paint-order:stroke fill}
+#calendar.cvical .calhead h3{font-size:clamp(34px,5vw,58px)}
+#calendar.cvical .ghost,#calendar.cvical .cnav{background:var(--cvbg,#000);color:var(--cvfg,#fff);border:3px solid var(--cvline,#777)}
+#calendar.cvical .ghost[aria-pressed="true"]{border-color:var(--cv);box-shadow:0 0 0 3px var(--cv)}
+#calendar.cvical .dow span{color:var(--cvsoft,#ccc);font-size:16px}
+#calendar.cvical .days{gap:8px}
+#calendar.cvical .day{background:var(--cvbg,#000);border:3px solid var(--cvline,#444);color:var(--cvtxt,#fff)}
+#calendar.cvical .day.we{background:var(--cvbg,#000)}
+#calendar.cvical .day .n{font-size:26px;width:auto;min-width:34px;color:var(--cvtxt,#fff);-webkit-text-stroke:var(--cvow,0) var(--cvo,transparent);paint-order:stroke fill}
+#calendar.cvical .day .lab{color:var(--cvsoft,#ccc)}
+#calendar.cvical .day.out{opacity:.25}
+#calendar.cvical .day.today{border:6px solid var(--cv);box-shadow:0 0 18px var(--cv)}
+#calendar.cvical .day.today .n{background:none;color:var(--cvkey,var(--cv));font-size:32px}
+#calendar.cvical .day.sel{box-shadow:0 0 0 4px var(--cvfg,#fff)}
+#calendar.cvical .day.today.sel{box-shadow:0 0 18px var(--cv),0 0 0 4px var(--cvfg,#fff)}
+#calendar.cvical .day.bday,#calendar.cvical .day.special{background:var(--cvbg,#000);border-style:dashed;border-color:var(--cv)}
+#calendar.cvical .legend,#calendar.cvical .hint,#calendar.cvical .up small{color:var(--cvsoft,#ccc)!important}
+#calendar.cvical .big-date{color:var(--cvkey,var(--cv));font-size:clamp(28px,3.6vw,40px);-webkit-text-stroke:var(--cvow,0) var(--cvo,transparent);paint-order:stroke fill}
+#calendar.cvical .facts b{color:var(--cvkey,var(--cv))}
+#calendar.cvical .wx button{background:var(--cvbg,#000);border:3px solid var(--cvline,#555)}
+#calendar.cvical .wx button.on{border-color:var(--cv);box-shadow:0 0 0 3px var(--cv)}
+#calendar.cvical .stk,#calendar.cvical .trash{background:var(--cvbg,#000);color:var(--cvfg,#fff);border:3px solid var(--cvline,#555)}
+#calendar.cvical .evrow{background:var(--cvbg,#000);border:2px solid var(--cvline,#555);color:var(--cvtxt,#fff)}
+#calendar.cvical .up li{border-color:var(--cvline,#555)}#calendar.cvical .up .in{background:var(--cv);color:var(--cvbg,#000)}
+#calendar.cvical .tag{background:var(--cv)!important;color:var(--cvbg,#000)}
+#calendar.cvical .backrow a,#cvi .backrow a{background:var(--cvbg,#000)!important;color:var(--cvfg,#fff)!important;border:3px solid var(--cvline,#777)}
+#calendar.cvical #cCviHint a{color:var(--cvkey,var(--cv));font-weight:800}
 </style>
 </head>
 <body>
@@ -551,7 +584,7 @@ body.talking .narr .narro,body.talking .ovowl{animation:owltalk .5s ease-in-out 
 <div class="calgrid">
 <div class="calbox">
 <div class="calhead"><button class="ghost cnav" id="cPrev" aria-label="Previous month">‹</button><h3 id="cTitle"></h3><button class="ghost cnav" id="cNext" aria-label="Next month">›</button></div>
-<div class="row" style="justify-content:center;margin:6px 0 10px"><button class="ghost" id="cToday">Go to today</button><button class="ghost" id="cSayMonth">🔊 Say the month</button><button class="ghost" id="cCvi">👁️ CVI calendar</button></div>
+<div class="row" style="justify-content:center;margin:6px 0 10px"><button class="ghost" id="cToday">Go to today</button><button class="ghost" id="cSayMonth">🔊 Say the month</button><button class="ghost" id="cCviLook" aria-pressed="false">👁️ CVI look</button><button class="ghost" id="cCvi">🔦 Today, one step at a time</button></div><p class="hint" id="cCviHint" hidden style="text-align:center">Colors come from the CVI settings: background, object color, word color and outline. Change them in the <a href="#cvi">CVI section</a>.</p>
 <div class="dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
 <div class="days" id="cDays"></div>
 <p class="legend">🎉 Holiday · 🎂 Birthday · ✨ Special day · ☀️ Weather you picked</p>
@@ -1964,7 +1997,11 @@ function renderUp(){const base=new Date(now.getFullYear(),now.getMonth(),now.get
 for(let i=0;i<60;i++){const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i);hol(d).filter(x=>!/day [2-8]$|\(about\)/.test(x.n)).forEach(x=>items.push([i,d,`${x.e} ${x.n}`]));evOn(d).forEach(e=>items.push([i,d,evLabel(e,d)]))}
 $('#cUp').innerHTML=items.slice(0,8).map(([i,d,t])=>`<li><span>${esc(t)}<br><small style="color:var(--soft)">${DAYS[d.getDay()].slice(0,3)}, ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}</small></span><span class="in">${i===0?'Today!':i===1?'Tomorrow':`in ${i} days`}</span></li>`).join('')||'<li>Nothing in the next 60 days.</li>'}
 function renderAll(){renderGrid();renderToday();renderDay();renderUp()}
-window.PIPCAL={hol,evOn,WX,save,DAYS,MONTHS,ymd,renderAll};$('#cCvi').onclick=()=>window.openCviCal&&window.openCviCal('today');
+window.PIPCAL={hol,evOn,WX,save,DAYS,MONTHS,ymd,renderAll};
+{const sec=$('#calendar'),lb=$('#cCviLook');const setLook=on=>{sec.classList.toggle('cvical',on);lb.setAttribute('aria-pressed',on);lb.textContent=on?'👁️ CVI look: on':'👁️ CVI look';$('#cCviHint').hidden=!on;try{localStorage.setItem('pipCalCVI',on?'1':'0')}catch(e){}sync()};
+const sync=()=>document.body.classList.toggle('cvical-on',sec.classList.contains('cvical')&&location.hash==='#calendar');
+let on0=false;try{on0=localStorage.getItem('pipCalCVI')==='1'}catch(e){}setLook(on0);addEventListener('hashchange',sync);
+lb.onclick=()=>{const on=!sec.classList.contains('cvical');setLook(on);say(on?'The calendar is in the CVI look.':'The calendar is back to normal.')};window.setCalCviLook=setLook}$('#cCvi').onclick=()=>window.openCviCal&&window.openCviCal('today');
 $('#cDays').onclick=e=>{if(suppress)return;const b=e.target.closest('.day');if(!b)return;if(armed){const t=armed;arm(t);namer(t,b.dataset.d);sel=parse(b.dataset.d);renderGrid();return}sel=parse(b.dataset.d);if(sel.getMonth()!==view.getMonth())view=new Date(sel.getFullYear(),sel.getMonth(),1);renderGrid();renderDay()};
 $('#cPrev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderGrid()};
 $('#cNext').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderGrid()};
@@ -2090,7 +2127,7 @@ ${clash.length?`<p class="cvhint">⚠️ The ${clash.join(' and ')} match the ba
 <div class="cvrow"><b>Words</b>${seg('w',[['with','With the picture'],['after','After a pause'],['none','Listen only']])}</div>
 <div class="cvrow"><b>Word size</b>${seg('s',[['big','Big'],['huge','Bigger']])}</div>
 <div class="cvrow"><b>Read aloud</b>${seg('r',[[1,'On'],[0,'Off']])}</div>`;
-if(S.tab==='cal'){document.querySelectorAll('#cviTabs .cvtab').forEach(t=>{const on=t.dataset.t==='cal';t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});shelf.innerHTML=`<button class="cvbook" data-cal="today">${icon('sun')}<span class="gr">Today</span><b>What day is it?</b></button><button class="cvbook" data-cal="week">${icon('star')}<span class="gr">This week</span><b>The days of the week</b></button><button class="cvbook" data-cal="wx">${icon('cloud')}<span class="gr">Weather</span><b>What is the weather?</b></button>`;return}
+if(S.tab==='cal'){document.querySelectorAll('#cviTabs .cvtab').forEach(t=>{const on=t.dataset.t==='cal';t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});shelf.innerHTML=`<button class="cvbook" data-cal="today">${icon('sun')}<span class="gr">Today</span><b>What day is it?</b></button><button class="cvbook" data-cal="week">${icon('star')}<span class="gr">This week</span><b>The days of the week</b></button><button class="cvbook" data-cal="wx">${icon('cloud')}<span class="gr">Weather</span><b>What is the weather?</b></button><button class="cvbook" data-cal="month">${icon('book')}<span class="gr">Month</span><b>The whole calendar</b></button>`;return}
 document.querySelectorAll('#cviTabs .cvtab').forEach(t=>{const on=t.dataset.t===S.tab;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});
 shelf.innerHTML=S.tab==='songs'?SONGS.map((s,i)=>`<button class="cvbook" data-s="${i}">${songArt(i)}<span class="gr">${s.g==='K–2'?'Grades K–2':'Grades '+s.g}</span><b>${esc(s.t)}</b></button>`).join(''):CVI_BOOKS.map((b,i)=>`<button class="cvbook" data-b="${i}">${icon(b.icon)}<span class="gr">${b.g==='K'?'Kindergarten':'Grade '+b.g}</span><b>${b.t}</b></button>`).join('')};
 $('#cviTabs').onclick=e=>{const t=e.target.closest('.cvtab');if(!t)return;S.tab=t.dataset.t;save();paint()};
@@ -2115,7 +2152,7 @@ else{rd.querySelector('#cvPrev').onclick=()=>{if(pg>0){pg--;page()}};rd.querySel
 let lastFocus=null;
 const open=i=>{book=CVI_BOOKS[i];pg=0;lastFocus=document.activeElement;rd.hidden=false;document.body.style.overflow='hidden';page()};
 function close(){clear();rd.hidden=true;rd.innerHTML='';book=null;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-shelf.onclick=e=>{const b=e.target.closest('.cvbook');if(!b)return;if(b.dataset.cal)calOpen(b.dataset.cal);else if(b.dataset.s!=null)songOpen(+b.dataset.s);else open(+b.dataset.b)};
+shelf.onclick=e=>{const b=e.target.closest('.cvbook');if(!b)return;if(b.dataset.cal==='month'){window.setCalCviLook&&window.setCalCviLook(true);location.hash='#calendar'}else if(b.dataset.cal)calOpen(b.dataset.cal);else if(b.dataset.s!=null)songOpen(+b.dataset.s);else open(+b.dataset.b)};
 /* ---- CVI calendar: one thing at a time, in the child's colors ---- */
 const cv=$('#cviCal');let cFocus=null,cSteps=[],cI=0,cMode='today',cWeek=0;
 const WXI={'☀️':['sun','sunny'],'⛅':['cloud','partly cloudy'],'☁️':['cloud','cloudy'],'🌧️':['rain','rainy'],'⛈️':['storm','stormy'],'❄️':['snow','snowy'],'💨':['wind','windy'],'🌫️':['cloud','foggy']};
