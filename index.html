@@ -127,46 +127,59 @@ mark{background:var(--sun);color:#2a1d00;border-radius:6px;padding:0 4px}
 /* CVI books */
 body.cvi-on #bgfx{display:none!important}
 body.cvi-on #buddy{filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 6px 6px rgba(0,0,0,.4))}
-#cvi{background:#000!important;color:#fff;min-height:100vh}
-#cvi h2,#cvi p,#cvi .backrow a{color:#fff}
-.cvset{display:grid;gap:12px;margin:16px 0 22px;background:#0d0d0d;border:2px solid #333;border-radius:20px;padding:16px}
-.cvrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.cvrow>b{min-width:120px;font-size:18px;color:#fff}
-.cvb{background:#000;color:#fff;border:3px solid #555;border-radius:14px;padding:8px 16px;font:800 18px Nunito,"Segoe UI",system-ui,sans-serif;min-height:52px;cursor:pointer}
+#cvi{background:var(--cvbg,#000)!important;color:var(--cvfg,#fff);min-height:100vh}
+#cvi h2,#cvi p,#cvi .backrow a{color:var(--cvfg,#fff)}
+.cvset{display:grid;gap:12px;margin:16px 0 22px;background:var(--cvpanel,#0d0d0d);border:2px solid var(--cvline,#333);border-radius:20px;padding:16px}
+.cvrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.cvrow>b{min-width:130px;font-size:18px;color:var(--cvfg,#fff)}
+.cvb{background:var(--cvbg,#000);color:var(--cvfg,#fff);border:3px solid var(--cvline,#555);border-radius:14px;padding:8px 16px;font:800 18px Nunito,"Segoe UI",system-ui,sans-serif;min-height:52px;cursor:pointer}
 .cvb.on{border-color:var(--cv);color:var(--cv);box-shadow:0 0 0 2px var(--cv)}
-.cvsw{width:52px;height:52px;border-radius:50%;border:4px solid #000;outline:3px solid #444;cursor:pointer}.cvsw.on{outline:4px solid #fff}
+.cvsw{width:52px;height:52px;border-radius:50%;border:4px solid var(--cvbg,#000);outline:3px solid var(--cvline,#444);cursor:pointer}.cvsw.on{outline:5px solid var(--cvfg,#fff)}.cvsw:focus-visible{outline:5px solid #1d4ed8}.cvhint{color:var(--cvsoft,#ccc);font-size:15px;margin:0}
 .cvshelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.cvbook{background:#000;border:4px solid var(--cv);border-radius:22px;color:#fff;padding:16px;display:grid;justify-items:center;gap:6px;min-height:230px;cursor:pointer;font:inherit}
-.cvbook:hover,.cvbook:focus-visible{background:#151515;outline:4px solid #fff;outline-offset:3px}
+.cvbook{background:var(--cvbg,#000);border:4px solid var(--cv);border-radius:22px;color:var(--cvfg,#fff);padding:16px;display:grid;justify-items:center;gap:6px;min-height:230px;cursor:pointer;font:inherit}
+.cvbook:hover,.cvbook:focus-visible{background:var(--cvpanel,#151515);outline:4px solid var(--cvfg,#fff);outline-offset:3px}
 .cvbook svg{width:110px;height:110px}.cvbook .gr{font:900 26px "Baloo 2",Nunito,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;color:var(--cv)}.cvbook b{font-size:20px;text-align:center;line-height:1.2}
-.cvtips{color:#ccc!important;font-size:16px;max-width:70ch}
+.cvtips{color:var(--cvsoft,#ccc)!important;font-size:16px;max-width:70ch}
 .cvtabs{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 4px}
-.cvtab{background:#000;color:#fff;border:4px solid #555;border-radius:22px;font:900 26px Nunito,"Segoe UI",system-ui,sans-serif;min-height:76px;padding:0 26px;cursor:pointer}
+.cvtab{background:var(--cvbg,#000);color:var(--cvfg,#fff);border:4px solid var(--cvline,#555);border-radius:22px;font:900 26px Nunito,"Segoe UI",system-ui,sans-serif;min-height:76px;padding:0 26px;cursor:pointer}
 .cvtab.on{border-color:var(--cv);color:var(--cv);box-shadow:0 0 0 3px var(--cv)}
-.cvtab:focus-visible{outline:5px solid #fff;outline-offset:3px}
+.cvtab:focus-visible{outline:5px solid var(--cvfg,#fff);outline-offset:3px}
 .cvbadge{font:900 64px/110px "Baloo 2",Nunito,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;color:var(--cv);height:110px;white-space:nowrap}
 .cvs-stage{display:grid;place-items:center;min-height:0;overflow:hidden;text-align:center}
-.cvs-word{font:900 var(--cvsw,clamp(64px,15vw,190px))/1.1 "Baloo 2",Nunito,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;color:var(--cv);max-width:94vw;overflow-wrap:anywhere}
+.cvs-word{font:900 var(--cvsw,clamp(64px,15vw,190px))/1.1 "Baloo 2",Nunito,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;color:var(--cvkey,var(--cv));max-width:94vw;overflow-wrap:anywhere}
 .cvs-word.big2{font-size:clamp(84px,20vw,250px)}
-.cvs-sub{font:800 clamp(20px,3.4vw,34px)/1.3 Nunito,"Segoe UI",system-ui,sans-serif;color:#fff;text-align:center;margin:4px auto 10px;max-width:30ch;min-height:1.3em}
-.cvs-sub .kw{color:var(--cv)}
+.cvs-sub{font:800 clamp(20px,3.4vw,34px)/1.3 Nunito,"Segoe UI",system-ui,sans-serif;color:var(--cvtxt,#fff);text-align:center;margin:4px auto 10px;max-width:30ch;min-height:1.3em}
+.cvs-sub .kw{color:var(--cvkey,var(--cv))}
 .cvs-pic{width:min(46vh,70vw);height:min(46vh,70vw)}
 .cvbadge.cvs-pic{display:block;width:auto;font-size:clamp(80px,18vw,200px);line-height:min(46vh,70vw)}
 .p-glow{animation:cvpg .5s ease-out}@keyframes cvpg{0%{filter:drop-shadow(0 0 34px var(--cv)) brightness(1.35)}100%{filter:none}}
 .p-move{animation:cvpm .45s ease-out}@keyframes cvpm{0%{transform:scale(1.14)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.p-move{animation:cvpg .5s ease-out}}
-.cvr{position:fixed;inset:0;background:#000;color:#fff;z-index:80;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;padding:12px 16px 16px}
+.cvr{position:fixed;inset:0;background:var(--cvbg,#000);color:var(--cvfg,#fff);z-index:80;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;padding:12px 16px 16px}
 .cvr[hidden]{display:none}
 .cvr-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.cvr-top button{background:#000;color:#fff;border:3px solid #777;border-radius:16px;font:800 20px Nunito,"Segoe UI",system-ui,sans-serif;min-height:56px;padding:0 18px;cursor:pointer}
+.cvr-top button{background:var(--cvbg,#000);color:var(--cvfg,#fff);border:3px solid var(--cvline,#777);border-radius:16px;font:800 20px Nunito,"Segoe UI",system-ui,sans-serif;min-height:56px;padding:0 18px;cursor:pointer}
 .cvr-stage{display:grid;place-items:center;min-height:0;overflow:hidden}
 .cvr-pic{width:var(--pic,min(54vh,82vw));height:var(--pic,min(54vh,82vw));cursor:pointer;overflow:visible}
-.cvr-text{font:900 var(--cvfs,clamp(32px,6vw,60px))/1.25 Nunito,"Segoe UI",system-ui,sans-serif;text-align:center;margin:6px auto 12px;max-width:26ch;transition:opacity .6s;color:#fff}
-.cvr-text.hide{opacity:0}.cvr-text.gone{display:none}.cvr-text .kw{color:var(--cv)}
+.cvr-text{font:900 var(--cvfs,clamp(32px,6vw,60px))/1.25 Nunito,"Segoe UI",system-ui,sans-serif;text-align:center;margin:6px auto 12px;max-width:26ch;transition:opacity .6s;color:var(--cvtxt,#fff)}
+.cvr-text.hide{opacity:0}.cvr-text.gone{display:none}.cvr-text .kw{color:var(--cvkey,var(--cv))}
+.cvr-text,.cvs-word,.cvs-sub,.cvc-big,.cvbadge{-webkit-text-stroke:var(--cvow,0) var(--cvo,transparent);paint-order:stroke fill}
 .cvr-nav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.cvr-nav button{background:#000;color:#fff;border:4px solid #fff;border-radius:22px;font:900 26px Nunito,"Segoe UI",system-ui,sans-serif;min-height:84px;min-width:150px;padding:0 22px;cursor:pointer}
+.cvr-nav button{background:var(--cvbg,#000);color:var(--cvfg,#fff);border:4px solid var(--cvfg,#fff);border-radius:22px;font:900 26px Nunito,"Segoe UI",system-ui,sans-serif;min-height:84px;min-width:150px;padding:0 22px;cursor:pointer}
 .cvr-nav button:focus-visible,.cvr-top button:focus-visible{outline:6px solid var(--cv);outline-offset:3px}
 .cvr-nav button:disabled{opacity:.25}
-.cvr-pg{text-align:center;color:#999;font-size:18px;margin:8px 0 0}
+.cvr-pg{text-align:center;color:var(--cvsoft,#999);font-size:18px;margin:8px 0 0}
+.cvc-big{font:900 clamp(70px,16vw,220px)/1.05 "Baloo 2",Nunito,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;color:var(--cvkey,var(--cv));text-align:center;max-width:96vw;overflow-wrap:normal;white-space:nowrap}
+.cvc-big.mid{font-size:clamp(54px,11vw,150px)}
+.cvc-stack{display:grid;justify-items:center;gap:10px}
+.cvc-wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,22px);width:min(94vw,760px)}
+.cvc-wx button{background:var(--cvbg,#000);border:4px solid var(--cvline,#555);border-radius:24px;padding:8px;display:grid;justify-items:center;gap:4px;color:var(--cvfg,#fff);font:900 clamp(16px,2.6vw,26px) Nunito,"Segoe UI",system-ui,sans-serif;cursor:pointer;min-height:84px}
+.cvc-wx button svg{width:min(15vw,130px);height:min(15vw,130px)}.cvc-wx button.on{border-color:var(--cv);box-shadow:0 0 0 4px var(--cv)}
+.cvc-wx button:focus-visible,.cvc-week button:focus-visible{outline:6px solid var(--cvfg,#fff);outline-offset:3px}
+.cvc-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1.2vw,14px);width:min(96vw,1100px)}
+.cvc-week button{background:var(--cvbg,#000);border:4px solid var(--cvline,#555);border-radius:20px;color:var(--cvsoft,#999);display:grid;justify-items:center;align-content:center;gap:2px;min-height:clamp(110px,26vh,260px);cursor:pointer;padding:4px}
+.cvc-week button b{font:900 clamp(18px,3.4vw,42px) Nunito,"Segoe UI",system-ui,sans-serif}.cvc-week button span{font:900 clamp(28px,6vw,80px)/1 "Baloo 2",Nunito,system-ui,sans-serif}
+.cvc-week button.today{border:6px solid var(--cv);color:var(--cvkey,var(--cv));box-shadow:0 0 22px var(--cv)}
+.cvc-week button.today span,.cvc-week button.today b{-webkit-text-stroke:var(--cvow,0) var(--cvo,transparent);paint-order:stroke fill}
 .m-glow{animation:cvglow 2.4s ease-in-out infinite}@keyframes cvglow{50%{filter:drop-shadow(0 0 24px var(--cv)) brightness(1.2)}}
 .m-sway{animation:cvsway 3s ease-in-out infinite;transform-origin:50% 85%}@keyframes cvsway{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 .m-bounce{animation:cvbounce 1.4s ease-in-out infinite}@keyframes cvbounce{50%{transform:translateY(-14%)}}
@@ -504,15 +517,16 @@ body.talking .narr .narro,body.talking .ovowl{animation:owltalk .5s ease-in-out 
 
 <section class="band cvi screen" id="cvi" data-screen="cvi"><div class="wrap">
 <span class="tag" style="background:#ffd400;color:#000">CVI</span>
-<h2>CVI Books and Songs</h2>
+<h2>CVI Books, Songs and Calendar</h2>
 <p>Books and sing-along songs made for children with cortical/cerebral visual impairment (CVI): a black screen, one bright thing at a time, big words in the child's color, and Pip reading or singing aloud.</p>
-<div class="cvtabs" role="tablist" id="cviTabs"><button class="cvtab" role="tab" data-t="books">📚 Books</button><button class="cvtab" role="tab" data-t="songs">🎵 Songs</button></div>
+<div class="cvtabs" role="tablist" id="cviTabs"><button class="cvtab" role="tab" data-t="books">📚 Books</button><button class="cvtab" role="tab" data-t="songs">🎵 Songs</button><button class="cvtab" role="tab" data-t="cal">📅 Calendar</button></div>
 <div class="cvset" id="cviSet"></div>
 <div class="cvshelf" id="cviShelf"></div>
 <p class="cvtips"><b>Tips for grown-ups:</b> Pick the color your child looks at most. Turn motion on if movement helps them find the picture. Choose "Words after a pause" so they can look at the picture first, or "Listen only" to hide the print. Give plenty of time on each page; nothing turns by itself. Keys: Space or → for next, ← for back, R to read again, Esc to close. Tap the picture to hear its name. <b>Songs:</b> each word is shown on its own, big and in the chosen color, the moment it is sung. Space starts or stops a song, Esc closes it. "Listen only" shows one glowing picture that pulses with each word instead of print; "Read aloud: Off" plays the tune without singing.</p>
 </div></section>
 <div class="cvr" id="cviReader" hidden role="dialog" aria-modal="true" aria-label="CVI book"></div>
 <div class="cvr" id="cviSong" hidden role="dialog" aria-modal="true" aria-label="CVI song"></div>
+<div class="cvr" id="cviCal" hidden role="dialog" aria-modal="true" aria-label="CVI calendar"></div>
 
 <section class="band grade songs screen" id="songs" data-screen="songs"><div class="wrap">
 <span class="tag" style="background:#e0a100;color:#1d2433">Every grade</span>
@@ -537,7 +551,7 @@ body.talking .narr .narro,body.talking .ovowl{animation:owltalk .5s ease-in-out 
 <div class="calgrid">
 <div class="calbox">
 <div class="calhead"><button class="ghost cnav" id="cPrev" aria-label="Previous month">‹</button><h3 id="cTitle"></h3><button class="ghost cnav" id="cNext" aria-label="Next month">›</button></div>
-<div class="row" style="justify-content:center;margin:6px 0 10px"><button class="ghost" id="cToday">Go to today</button><button class="ghost" id="cSayMonth">🔊 Say the month</button></div>
+<div class="row" style="justify-content:center;margin:6px 0 10px"><button class="ghost" id="cToday">Go to today</button><button class="ghost" id="cSayMonth">🔊 Say the month</button><button class="ghost" id="cCvi">👁️ CVI calendar</button></div>
 <div class="dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
 <div class="days" id="cDays"></div>
 <p class="legend">🎉 Holiday · 🎂 Birthday · ✨ Special day · ☀️ Weather you picked</p>
@@ -761,6 +775,7 @@ body.talking .narr .narro,body.talking .ovowl{animation:owltalk .5s ease-in-out 
 <button class="bgo" data-bg="semi"><i style="background:#353d52"></i>Semi-dark</button>
 <button class="bgo" data-bg="dark"><i style="background:#0e1426"></i>Dark</button>
 </div><p class="hint" style="margin:10px 0 0">Auto matches your device's light or dark setting. Your choice is saved on this device.</p>
+<h4 style="margin-top:14px">Owl buddy</h4><div class="bgopts" id="budOpts" style="grid-template-columns:1fr 1fr"><button class="bgo bud" data-bud="follow" aria-pressed="false"><i style="display:grid;place-items:center;font-size:22px;border:0">🦉➜</i>Follows the pointer</button><button class="bgo bud" data-bud="stay" aria-pressed="false"><i style="display:grid;place-items:center;font-size:22px;border:0">🦉</i>Stays in the corner</button></div>
 <div class="row"><button class="ghost" id="bgClose">Done</button></div></div>
 <div id="sndPop" hidden role="dialog" aria-label="Sound and voice settings"><h4>Sound and voice</h4>
 <label class="rb" style="margin:4px 0"><input type="checkbox" id="pvT"> 🦉 Use Pip's own voice (recommended)</label>
@@ -884,10 +899,11 @@ if(onb||text.length<120){const u=mk(text);if(onb)u.onboundary=onb;if(onend)u.one
 /* longer text goes one sentence at a time, for natural pauses (and so Chrome doesn't cut off long speech) */
 const parts=text.match(/[^.!?]+[.!?]*\s*/g)||[text];parts.forEach((p,i)=>{const u=mk(p.trim());if(i===parts.length-1&&onend)u.onend=onend;speechSynthesis.speak(u)})}catch(e){}}
 /* background picker */
-{const apply=v=>{if(v&&v!=='auto')document.documentElement.setAttribute('data-bg',v);else document.documentElement.removeAttribute('data-bg');document.querySelectorAll('.bgo').forEach(b=>b.classList.toggle('on',b.dataset.bg===(v||'auto')))};
+{const apply=v=>{if(v&&v!=='auto')document.documentElement.setAttribute('data-bg',v);else document.documentElement.removeAttribute('data-bg');document.querySelectorAll('.bgo[data-bg]').forEach(b=>b.classList.toggle('on',b.dataset.bg===(v||'auto')))};
 let cur='auto';try{cur=localStorage.getItem('pipBg')||'auto'}catch(e){}apply(cur);
 const pop=$('#bgPop'),btn=$('#bgBtn');btn.onclick=()=>{$('#sndPop').hidden=true;pop.hidden=!pop.hidden;btn.setAttribute('aria-expanded',!pop.hidden)};
 $('#bgClose').onclick=()=>{pop.hidden=true;btn.setAttribute('aria-expanded',false)};
+$('#budOpts').onclick=e=>{const b=e.target.closest('.bud');if(b&&window.setBuddyMode)window.setBuddyMode(b.dataset.bud)};
 $('#bgOpts').onclick=e=>{const b=e.target.closest('.bgo');if(!b)return;cur=b.dataset.bg;try{localStorage.setItem('pipBg',cur)}catch(x){}apply(cur)};}
 /* grown-up pages and the leaving-site check */
 {const P=$('#privDlg'),A=$('#a11yDlg'),L=$('#leaveDlg');let href='';
@@ -1705,9 +1721,14 @@ $('#bgfx').innerHTML=Array.from({length:26},(_,i)=>`<span style="left:${(i*37+rn
 /* ---------- Pip the owl buddy follows the cursor (or flies to taps) ---------- */
 {const b=$('#buddy'),sv=b.querySelector('svg');let tx=innerWidth-90,ty=innerHeight-100,x=tx,y=ty,idle=0,face=1,lastMove=Date.now();
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const aim=(cx,cy)=>{tx=cx+18;ty=cy+14;lastMove=Date.now()};
+let mode='follow';try{mode=localStorage.getItem('pipBuddy')||'follow'}catch(e){}
+const home=()=>{const s=(typeof OWL!=='undefined'&&OWL.size)||58;tx=innerWidth-s-14;ty=innerHeight-s*1.15-14};
+const aim=(cx,cy)=>{if(mode==='stay')return;tx=cx+18;ty=cy+14;lastMove=Date.now()};
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')aim(e.clientX,e.clientY)},{passive:true});
 addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')aim(e.clientX-50,e.clientY-90)},{passive:true});
+addEventListener('resize',()=>{if(mode==='stay')home()});
+window.setBuddyMode=m=>{mode=m;try{localStorage.setItem('pipBuddy',m)}catch(e){}if(m==='stay')home();document.querySelectorAll('.bud').forEach(b=>{const on=b.dataset.bud===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})};
+if(mode==='stay')home();setTimeout(()=>window.setBuddyMode(mode),0);
 let lastP=0;const tick=()=>{const dx=tx-x,dy=ty-y,dist=Math.hypot(dx,dy);const k=calm?1:({calm:.05,normal:.09,zippy:.18}[OWL.speed]||.09);x+=dx*k;y+=dy*k;
 const tr=TRAILS[OWL.trail];if(tr&&!calm&&dist>14&&Date.now()-lastP>55){lastP=Date.now();const p=document.createElement('span');p.className='trailp';p.textContent=pick(tr);const sz=OWL.size;p.style.left=(x+sz*.2+rnd(sz*.5))+'px';p.style.top=(y+sz*.7)+'px';p.style.setProperty('--tx',(rnd(30)-15)+'px');p.style.setProperty('--ty',(10+rnd(25))+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),950)}
 if(Math.abs(dx)>2)face=dx<0?-1:1;const tilt=Math.max(-18,Math.min(18,dx*.12));
@@ -1943,6 +1964,7 @@ function renderUp(){const base=new Date(now.getFullYear(),now.getMonth(),now.get
 for(let i=0;i<60;i++){const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i);hol(d).filter(x=>!/day [2-8]$|\(about\)/.test(x.n)).forEach(x=>items.push([i,d,`${x.e} ${x.n}`]));evOn(d).forEach(e=>items.push([i,d,evLabel(e,d)]))}
 $('#cUp').innerHTML=items.slice(0,8).map(([i,d,t])=>`<li><span>${esc(t)}<br><small style="color:var(--soft)">${DAYS[d.getDay()].slice(0,3)}, ${MONTHS[d.getMonth()].slice(0,3)} ${d.getDate()}</small></span><span class="in">${i===0?'Today!':i===1?'Tomorrow':`in ${i} days`}</span></li>`).join('')||'<li>Nothing in the next 60 days.</li>'}
 function renderAll(){renderGrid();renderToday();renderDay();renderUp()}
+window.PIPCAL={hol,evOn,WX,save,DAYS,MONTHS,ymd,renderAll};$('#cCvi').onclick=()=>window.openCviCal&&window.openCviCal('today');
 $('#cDays').onclick=e=>{if(suppress)return;const b=e.target.closest('.day');if(!b)return;if(armed){const t=armed;arm(t);namer(t,b.dataset.d);sel=parse(b.dataset.d);renderGrid();return}sel=parse(b.dataset.d);if(sel.getMonth()!==view.getMonth())view=new Date(sel.getFullYear(),sel.getMonth(),1);renderGrid();renderDay()};
 $('#cPrev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderGrid()};
 $('#cNext').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderGrid()};
@@ -1996,8 +2018,12 @@ renderAll();
 }
 
 /* ---------- CVI books: one bright, simple picture per black page ---------- */
-{const K='#000',W='#fff';
+{let K='#000';const W='#fff';
 const CVI_ICON={
+snow:c=>`<g stroke="${c}" stroke-width="12" stroke-linecap="round">${[0,60,120].map(a=>`<line x1="100" y1="22" x2="100" y2="178" transform="rotate(${a} 100 100)"/><path d="M78 40 L100 60 L122 40 M78 160 L100 140 L122 160" fill="none" transform="rotate(${a} 100 100)"/>`).join('')}</g>`,
+wind:c=>`<g stroke="${c}" stroke-width="13" fill="none" stroke-linecap="round"><path d="M20 78 H130 Q160 78 160 54 Q160 32 138 34"/><path d="M20 110 H160 Q188 110 186 136 Q184 158 160 154"/><path d="M36 142 H104"/></g>`,
+storm:c=>`<path d="M48 104 Q16 104 20 76 Q24 50 56 54 Q64 14 108 18 Q146 22 152 54 Q182 56 178 82 Q174 104 146 104Z" fill="${c}"/><path d="M104 112 L80 152 H104 L90 188 L134 138 H110 L126 112Z" fill="${c}"/>`,
+cake:c=>`<rect x="36" y="104" width="128" height="70" rx="12" fill="${c}"/><rect x="52" y="80" width="96" height="30" rx="10" fill="${c}"/><path d="M36 128 Q58 144 80 128 Q100 144 120 128 Q142 144 164 128" stroke="${K}" stroke-width="7" fill="none"/>${[72,100,128].map(x=>`<rect x="${x-5}" y="48" width="10" height="30" rx="4" fill="${c}"/><path d="M${x} 26 Q${x+10} 38 ${x} 44 Q${x-10} 38 ${x} 26Z" fill="${c}"/>`).join('')}`,
 ball:c=>`<circle cx="100" cy="100" r="72" fill="${c}"/><path d="M30 92 Q100 60 170 92M100 28 Q72 100 100 172" stroke="${K}" stroke-width="9" fill="none"/>`,
 sun:c=>`<circle cx="100" cy="100" r="46" fill="${c}"/><g stroke="${c}" stroke-width="13" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return`<line x1="${100+64*Math.cos(r)}" y1="${100+64*Math.sin(r)}" x2="${100+88*Math.cos(r)}" y2="${100+88*Math.sin(r)}"/>`}).join('')}</g>`,
 cup:c=>`<path d="M50 55 H140 L128 162 Q127 172 116 172 H74 Q63 172 62 162Z" fill="${c}"/><path d="M138 78 Q178 80 168 116 Q160 138 132 132" stroke="${c}" stroke-width="14" fill="none" stroke-linecap="round"/>`,
@@ -2041,22 +2067,34 @@ const CVI_BOOKS=[
 {g:'6',t:'From Egg to Butterfly',icon:'butterfly',pages:[['egg','A butterfly lays a tiny egg on a leaf.','egg','glow'],['caterpillar','A caterpillar hatches. It eats and eats and grows quickly.','caterpillar','sway'],['chrysalis','It forms a hard case called a chrysalis. Inside, its body completely changes.','chrysalis','sway'],['butterfly','An adult butterfly comes out, dries its wings, and flies away.','butterfly','flutter'],['leaf','This change is called metamorphosis. It means a change in form.','metamorphosis','float']]},
 {g:'7',t:'Inside a Volcano',icon:'volcano',pages:[['volcano','A volcano is an opening in Earth\'s crust where melted rock escapes.','volcano','glow'],['drop','Underground, melted rock is called magma. Above ground, it is called lava.','magma','float'],['cloud','Eruptions can blast ash and gas high into the sky.','ash','float'],['rock','When lava cools, it hardens into igneous rock.','igneous','glow'],['island','Over thousands of years, eruptions can even build islands, like Hawaii.','islands','sway']]},
 {g:'8',t:'Your Amazing Heart',icon:'heart',pages:[['heart','Your heart is a muscle about the size of your fist.','muscle','beat'],['drop','It pumps blood through tubes called arteries and veins.','pumps','float'],['pulse','Each beat makes a pulse. A resting heart beats about 60 to 100 times a minute.','pulse','glow'],['heart','Exercise makes your heart muscle stronger.','Exercise','beat'],['apple','Healthy food, water, and sleep help keep your heart strong.','Healthy','sway']]}];
-const COLORS=[['#ffd400','Yellow'],['#ff2d2d','Red'],['#ff4fd8','Pink'],['#39ff14','Green'],['#ff8a00','Orange'],['#00e5ff','Blue'],['#ffffff','White']];
-let S={c:'#8a7200',m:'glow',w:'after',s:'big',r:1,tab:'books'};try{Object.assign(S,JSON.parse(localStorage.getItem('pipCVI')||'{}'))}catch(e){}
+const COLORS=[['#ffd400','Yellow'],['#ff2d2d','Red'],['#ff4fd8','Pink'],['#39ff14','Green'],['#ff8a00','Orange'],['#00e5ff','Blue'],['#ffffff','White'],['#000000','Black']];
+const BGS=[['#000000','Black'],['#0a1a3f','Dark blue'],['#24003d','Dark purple'],['#2b2b2b','Dark gray'],['#ffffff','White'],['#fff3a6','Light yellow']];
+const OUTW=[[0,'None'],[1,'Thin'],[2,'Medium'],[3,'Thick']];
+const light=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return(.299*r+.587*g+.114*b)>150};
+let S={c:'#8a7200',m:'glow',w:'after',s:'big',r:1,tab:'books',bg:'#000000',wc:'auto',oc:'#ffffff',ow:0};try{Object.assign(S,JSON.parse(localStorage.getItem('pipCVI')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('pipCVI',JSON.stringify(S))}catch(e){}};
 const icon=(n,cls='')=>`<svg class="${cls}" viewBox="0 0 200 200" aria-hidden="true">${(CVI_ICON[n]||CVI_ICON.star)(S.c)}</svg>`;
 const seg=(key,opts)=>opts.map(([v,l])=>`<button class="cvb${S[key]===v?' on':''}" data-k="${key}" data-v="${v}" aria-pressed="${S[key]===v}">${l}</button>`).join('');
 const set=$('#cviSet'),shelf=$('#cviShelf'),rd=$('#cviReader');
-const paint=()=>{document.documentElement.style.setProperty('--cv',S.c);
-set.innerHTML=`<div class="cvrow"><b>Color</b>${COLORS.map(([c,l])=>`<button class="cvsw${S.c===c?' on':''}" data-c="${c}" style="background:${c}" aria-label="${l}" aria-pressed="${S.c===c}"></button>`).join('')}</div>
+const paint=()=>{const R=document.documentElement.style,lt=light(S.bg);K=S.bg;R.setProperty('--cv',S.c);R.setProperty('--cvbg',S.bg);R.setProperty('--cvfg',lt?'#000':'#fff');R.setProperty('--cvpanel',lt?'#f1f3f5':'#0d0d0d');R.setProperty('--cvline',lt?'#777':'#555');R.setProperty('--cvsoft',lt?'#333':'#ccc');
+R.setProperty('--cvtxt',S.wc==='auto'?(lt?'#000':'#fff'):S.wc);R.setProperty('--cvkey',S.wc==='auto'?S.c:S.wc);R.setProperty('--cvo',S.oc);R.setProperty('--cvow',['0','.035em','.07em','.11em'][S.ow]||'0');
+const sw=(key,list)=>list.map(([c,l])=>`<button class="cvsw${S[key]===c?' on':''}" data-ck="${key}" data-c="${c}" style="background:${c}" aria-label="${l}" aria-pressed="${S[key]===c}"></button>`).join('');
+const clash=[S.c===S.bg?'objects':'',S.wc===S.bg?'words':''].filter(Boolean);
+set.innerHTML=`<div class="cvrow"><b>Background</b>${sw('bg',BGS)}</div>
+<div class="cvrow"><b>Object color</b>${sw('c',COLORS)}</div>
+<div class="cvrow"><b>Word color</b><button class="cvb${S.wc==='auto'?' on':''}" data-k="wc" data-v="auto" aria-pressed="${S.wc==='auto'}">Auto</button>${sw('wc',COLORS)}</div>
+<div class="cvrow"><b>Word outline</b>${seg('ow',OUTW)}</div>
+<div class="cvrow"><b>Outline color</b>${sw('oc',COLORS)}</div>
+${clash.length?`<p class="cvhint">⚠️ The ${clash.join(' and ')} match the background, so they will be hard to see. Pick a different color.</p>`:'<p class="cvhint">Auto words: the sentence in plain text, the key word and song words in the object color.</p>'}
 <div class="cvrow"><b>Motion</b>${seg('m',[['off','Still'],['glow','Glow'],['move','Move']])}</div>
 <div class="cvrow"><b>Words</b>${seg('w',[['with','With the picture'],['after','After a pause'],['none','Listen only']])}</div>
 <div class="cvrow"><b>Word size</b>${seg('s',[['big','Big'],['huge','Bigger']])}</div>
 <div class="cvrow"><b>Read aloud</b>${seg('r',[[1,'On'],[0,'Off']])}</div>`;
+if(S.tab==='cal'){document.querySelectorAll('#cviTabs .cvtab').forEach(t=>{const on=t.dataset.t==='cal';t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});shelf.innerHTML=`<button class="cvbook" data-cal="today">${icon('sun')}<span class="gr">Today</span><b>What day is it?</b></button><button class="cvbook" data-cal="week">${icon('star')}<span class="gr">This week</span><b>The days of the week</b></button><button class="cvbook" data-cal="wx">${icon('cloud')}<span class="gr">Weather</span><b>What is the weather?</b></button>`;return}
 document.querySelectorAll('#cviTabs .cvtab').forEach(t=>{const on=t.dataset.t===S.tab;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});
 shelf.innerHTML=S.tab==='songs'?SONGS.map((s,i)=>`<button class="cvbook" data-s="${i}">${songArt(i)}<span class="gr">${s.g==='K–2'?'Grades K–2':'Grades '+s.g}</span><b>${esc(s.t)}</b></button>`).join(''):CVI_BOOKS.map((b,i)=>`<button class="cvbook" data-b="${i}">${icon(b.icon)}<span class="gr">${b.g==='K'?'Kindergarten':'Grade '+b.g}</span><b>${b.t}</b></button>`).join('')};
 $('#cviTabs').onclick=e=>{const t=e.target.closest('.cvtab');if(!t)return;S.tab=t.dataset.t;save();paint()};
-set.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c)S.c=b.dataset.c;else{const v=b.dataset.v;S[b.dataset.k]=/^\d$/.test(v)?+v:v}save();paint()};
+set.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c)S[b.dataset.ck||'c']=b.dataset.c;else{const v=b.dataset.v;S[b.dataset.k]=/^\d$/.test(v)?+v:v}save();paint()};
 let book=null,pg=0,timers=[];const clear=()=>{timers.forEach(clearTimeout);timers=[];hush()};
 const mark=(t,kw)=>{const i=kw?t.toLowerCase().indexOf(kw.toLowerCase()):-1;const e=esc(t);if(i<0)return e;return esc(t.slice(0,i))+`<span class="kw">${esc(t.slice(i,i+kw.length))}</span>`+esc(t.slice(i+kw.length))};
 const page=()=>{clear();const n=book.pages.length;let ic,text,kw,mo,end=false;
@@ -2077,7 +2115,45 @@ else{rd.querySelector('#cvPrev').onclick=()=>{if(pg>0){pg--;page()}};rd.querySel
 let lastFocus=null;
 const open=i=>{book=CVI_BOOKS[i];pg=0;lastFocus=document.activeElement;rd.hidden=false;document.body.style.overflow='hidden';page()};
 function close(){clear();rd.hidden=true;rd.innerHTML='';book=null;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-shelf.onclick=e=>{const b=e.target.closest('.cvbook');if(!b)return;if(b.dataset.s!=null)songOpen(+b.dataset.s);else open(+b.dataset.b)};
+shelf.onclick=e=>{const b=e.target.closest('.cvbook');if(!b)return;if(b.dataset.cal)calOpen(b.dataset.cal);else if(b.dataset.s!=null)songOpen(+b.dataset.s);else open(+b.dataset.b)};
+/* ---- CVI calendar: one thing at a time, in the child's colors ---- */
+const cv=$('#cviCal');let cFocus=null,cSteps=[],cI=0,cMode='today',cWeek=0;
+const WXI={'☀️':['sun','sunny'],'⛅':['cloud','partly cloudy'],'☁️':['cloud','cloudy'],'🌧️':['rain','rainy'],'⛈️':['storm','stormy'],'❄️':['snow','snowy'],'💨':['wind','windy'],'🌫️':['cloud','foggy']};
+const seasonIcon=d=>{const v=(d.getMonth()+1)*100+d.getDate();return v>=1221||v<320?'snow':v<621?'flower':v<922?'sun':'leaf'};
+const calPage=n=>`<svg class="cvr-pic" viewBox="0 0 200 200" aria-hidden="true"><rect x="26" y="40" width="148" height="140" rx="18" fill="none" stroke="${S.c}" stroke-width="12"/><rect x="26" y="40" width="148" height="34" rx="14" fill="${S.c}"/><line x1="66" y1="22" x2="66" y2="54" stroke="${S.c}" stroke-width="12" stroke-linecap="round"/><line x1="134" y1="22" x2="134" y2="54" stroke="${S.c}" stroke-width="12" stroke-linecap="round"/><text x="100" y="156" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="900" font-size="72" fill="${S.c}">${n}</text></svg>`;
+const ordn=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
+function calBuild(){const C=window.PIPCAL;const d=new Date();d.setHours(12);const t=new Date(d);t.setDate(d.getDate()+1);const DAY=C.DAYS[d.getDay()],MON=C.MONTHS[d.getMonth()];
+const st=[{big:DAY,text:`Today is ${DAY}.`},{pic:icon(seasonIcon(d),'cvr-pic'),big:MON,mid:1,text:`The month is ${MON}.`},{pic:calPage(d.getDate()),text:`Today is ${MON} ${ordn(d.getDate())}.`,kw:`${MON} ${ordn(d.getDate())}`},{wx:1}];
+C.hol(d).forEach(x=>st.push({pic:icon('star','cvr-pic'),text:`Today is ${x.n.replace(/ \(about\)/,'')}!`,kw:x.n.replace(/ \(about\)/,'')}));
+C.evOn(d).forEach(x=>st.push({pic:icon(x.type==='bday'?'cake':'star','cvr-pic'),text:x.type==='bday'?`Happy birthday, ${x.name}!`:`Today is special: ${x.name}!`,kw:x.name}));
+st.push({big:C.DAYS[t.getDay()],text:`Tomorrow is ${C.DAYS[t.getDay()]}.`},{end:1});return st}
+function calTop(){return`<div class="cvr-top"><button id="cvcX">✕ Close calendar</button><button id="cvcRead">🔊 Say it again</button></div>`}
+function wxPick(after){const C=window.PIPCAL,k=C.ymd(new Date());const opts=['☀️','☁️','🌧️','⛈️','❄️','💨'];return`<div class="cvc-wx">${opts.map(o=>`<button data-w="${o}" class="${C.WX[k]===o?'on':''}" aria-label="${WXI[o][1]}">${icon(WXI[o][0])}<span>${WXI[o][1]}</span></button>`).join('')}</div>`}
+function bindWx(onPick){cv.querySelectorAll('.cvc-wx button').forEach(b=>b.onclick=()=>{const C=window.PIPCAL,k=C.ymd(new Date());C.WX[k]=b.dataset.w;C.save();C.renderAll&&C.renderAll();cv.querySelectorAll('.cvc-wx button').forEach(q=>q.classList.toggle('on',q===b));say(`Today is ${WXI[b.dataset.w][1]}.`,.85);onPick&&setTimeout(onPick,1600)})}
+function calStep(){clear();const s=cSteps[cI];let txt='',body='';const C=window.PIPCAL,k=C.ymd(new Date());
+if(s.end){body=icon('star','cvr-pic m-glow');txt='Great job!';addStar()}
+else if(s.wx){const w=C.WX[k];if(w){body=icon(WXI[w][0],'cvr-pic '+(S.m==='off'?'':'m-glow'));txt=`Today is ${WXI[w][1]}.`}else{body=wxPick();txt='What is the weather today?'}}
+else{body=s.big?`<div class="cvc-stack">${s.pic||''}<div class="cvc-big" style="font-size:clamp(48px,${Math.min(s.mid?11:16,118/s.big.length).toFixed(1)}vw,${Math.round(Math.min(s.mid?150:220,1700/s.big.length))}px)">${esc(s.big)}</div></div>`:(s.pic||'');txt=s.text}
+cv.innerHTML=`${calTop()}<div class="cvr-stage">${body}</div><p class="cvr-text${S.w==='none'||s.big?' gone':''}" aria-live="polite">${s.kw?mark(txt,s.kw):s.wx&&!C.WX[k]?esc(txt):mark(txt,(txt.match(/(?:is|birthday,) (.+?)[.!]$/)||[])[1]||'')}</p>
+<div class="cvr-nav">${s.end?'<button id="cvcAgain">↺ Again</button><button id="cvcDone">✓ Done</button>':`<button id="cvcPrev" ${cI===0?'disabled':''}>◀ Back</button><button id="cvcNext">Next ▶</button>`}</div><p class="cvr-pg">${s.end?'':`${cI+1} of ${cSteps.length-1}`}</p>`;
+const readIt=()=>say(txt,.85);if(S.r)timers.push(setTimeout(readIt,600));cv.querySelector('#cvcRead').onclick=readIt;cv.querySelector('#cvcX').onclick=calClose;
+if(s.wx&&!C.WX[k])bindWx(()=>{if(!cv.hidden&&cSteps[cI]===s)calStep()});
+if(s.end){cv.querySelector('#cvcAgain').onclick=()=>{cI=0;calStep()};cv.querySelector('#cvcDone').onclick=calClose;cv.querySelector('#cvcAgain').focus()}
+else{cv.querySelector('#cvcPrev').onclick=()=>{if(cI>0){cI--;calStep()}};cv.querySelector('#cvcNext').onclick=()=>{cI++;calStep()};cv.querySelector('#cvcNext').focus()}}
+function calWeek(){clear();const C=window.PIPCAL;const now=new Date();now.setHours(12);const start=new Date(now);start.setDate(now.getDate()-now.getDay()+cWeek*7);
+const days=[...Array(7)].map((_,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);return d});const isT=d=>C.ymd(d)===C.ymd(now);
+cv.innerHTML=`${calTop()}<div class="cvr-stage"><div class="cvc-week">${days.map((d,i)=>`<button class="${isT(d)?'today'+(S.m==='off'?'':' m-glow'):''}" data-i="${i}" aria-label="${C.DAYS[d.getDay()]}, ${C.MONTHS[d.getMonth()]} ${d.getDate()}${isT(d)?', today':''}"><b>${C.DAYS[d.getDay()].slice(0,3)}</b><span>${d.getDate()}</span></button>`).join('')}</div></div>
+<p class="cvr-text" aria-live="polite">${cWeek===0?`Today is <span class="kw">${C.DAYS[now.getDay()]}</span>.`:esc(`${C.MONTHS[start.getMonth()]} ${start.getDate()} to ${C.MONTHS[days[6].getMonth()]} ${days[6].getDate()}`)}</p>
+<div class="cvr-nav"><button id="cvcPrev">◀ Last week</button><button id="cvcNext">Next week ▶</button></div><p class="cvr-pg">${cWeek===0?'This week':cWeek<0?'Earlier':'Later'}</p>`;
+const readIt=()=>say(cWeek===0?`This week. Today is ${C.DAYS[now.getDay()]}.`:`${C.MONTHS[start.getMonth()]} ${start.getDate()} to ${C.MONTHS[days[6].getMonth()]} ${days[6].getDate()}.`,.85);if(S.r)timers.push(setTimeout(readIt,500));
+cv.querySelector('#cvcRead').onclick=readIt;cv.querySelector('#cvcX').onclick=calClose;cv.querySelector('.cvc-week').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=days[+b.dataset.i];say(`${C.DAYS[d.getDay()]}, ${C.MONTHS[d.getMonth()]} ${ordn(d.getDate())}.`,.85)};
+cv.querySelector('#cvcPrev').onclick=()=>{cWeek--;calWeek()};cv.querySelector('#cvcNext').onclick=()=>{cWeek++;calWeek()};(cv.querySelector('.cvc-week .today')||cv.querySelector('#cvcNext')).focus()}
+function calWx(){clear();cv.innerHTML=`${calTop()}<div class="cvr-stage">${wxPick()}</div><p class="cvr-text" aria-live="polite">What is the weather today?</p><div class="cvr-nav"><button id="cvcDone">✓ Done</button></div><p class="cvr-pg"></p>`;
+const readIt=()=>say('What is the weather today?',.85);if(S.r)timers.push(setTimeout(readIt,500));cv.querySelector('#cvcRead').onclick=readIt;cv.querySelector('#cvcX').onclick=calClose;cv.querySelector('#cvcDone').onclick=calClose;bindWx(null);(cv.querySelector('.cvc-wx button.on')||cv.querySelector('.cvc-wx button')).focus()}
+function calOpen(mode){if(!window.PIPCAL)return;paint();cMode=mode;cFocus=document.activeElement;cv.hidden=false;document.body.style.overflow='hidden';if(mode==='week'){cWeek=0;calWeek()}else if(mode==='wx')calWx();else{cSteps=calBuild();cI=0;calStep()}}
+function calClose(){clear();cv.hidden=true;cv.innerHTML='';document.body.style.overflow='';if(cFocus&&cFocus.focus)cFocus.focus()}
+window.openCviCal=calOpen;
+cv.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();calClose()}else if(cMode==='today'&&(e.key==='ArrowRight'||e.key===' ')&&cv.querySelector('#cvcNext')&&e.target.tagName!=='BUTTON'){e.preventDefault();cv.querySelector('#cvcNext').click()}});
 /* ---- CVI songs: the sing-along songs, one big word at a time on black, sung by the singing voice ---- */
 const SONG_ART=[['t','ABC'],['i','apple'],['i','star'],['i','hand'],['i','sun'],['t','◯△▢'],['i','moon'],['i','planet'],['t','×3'],['i','book'],['i','drop']];
 function songArt(i,cls=''){const a=SONG_ART[i]||['i','star'];return a[0]==='i'?icon(a[1],cls):`<span class="cvbadge ${cls}">${a[1]}</span>`}
