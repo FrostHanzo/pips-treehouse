@@ -500,6 +500,22 @@ body.cvical-on #bgfx{display:none!important}
 #calendar.cvical .tag{background:var(--cv)!important;color:var(--cvbg,#000)}
 #calendar.cvical .backrow a,#cvi .backrow a{background:var(--cvbg,#000)!important;color:var(--cvfg,#fff)!important;border:3px solid var(--cvline,#777)}
 #calendar.cvical #cCviHint a{color:var(--cvkey,var(--cv));font-weight:800}
+
+.qcal{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;margin:0 0 14px}
+.qct{font:800 20px "Baloo 2",Nunito,system-ui,sans-serif}
+.qgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.qdow span{text-align:center;font-weight:800;font-size:13px;color:var(--soft)}
+.qd{background:var(--sky);border-radius:10px;min-height:38px;display:flex;align-items:center;justify-content:center;gap:2px;font-weight:800;position:relative}
+.qd i{font-style:normal;font-size:12px}.qd.out{opacity:.35}.qd.today{box-shadow:inset 0 0 0 3px var(--k2)}
+.qml{margin:10px 0 4px;font-weight:800;font-size:14px;color:var(--soft)}
+.qmonths{display:flex;flex-wrap:wrap;gap:4px}.qmonths span{background:var(--sky);border-radius:999px;padding:3px 9px;font-weight:800;font-size:14px}.qmonths span.on{background:var(--k2);color:#fff}
+.qcal.cvi{background:var(--cvbg,#000);border:3px solid var(--cvline,#555);color:var(--cvtxt,#fff)}
+.qcal.cvi .qct{color:var(--cvkey,var(--cv));-webkit-text-stroke:var(--cvow,0) var(--cvo,transparent);paint-order:stroke fill}
+.qcal.cvi .qd,.qcal.cvi .qmonths span{background:var(--cvbg,#000);border:2px solid var(--cvline,#555);color:var(--cvtxt,#fff)}
+.qcal.cvi .qd.today{border:4px solid var(--cv);box-shadow:0 0 10px var(--cv);color:var(--cvkey,var(--cv))}
+.qcal.cvi .qmonths span.on{border-color:var(--cv);color:var(--cvkey,var(--cv));box-shadow:0 0 0 2px var(--cv)}
+.qcal.cvi .qdow span,.qcal.cvi .qml{color:var(--cvsoft,#ccc)}
+.qcal.cvi .ghost{background:var(--cvbg,#000);color:var(--cvfg,#fff);border:3px solid var(--cvline,#777)}
 </style>
 </head>
 <body>
@@ -2049,7 +2065,15 @@ mk(`What date is one week after ${MONTHS[m]} ${ord(r2)}?`,`${MONTHS[m]} ${ord(r2
 mk(`In the United States, which season is ${MONTHS[mi]} mostly in?`,season(new Date(y,mi,15))[0],['Winter','Spring','Summer','Fall']),
 mk('How many days are in one week?','7',['5','6','7','10','12']),
 mk('How many months are in one year?','12',['10','11','12','52','365'])];
-quiz(el,shuffle(qs).slice(0,8))}};
+const cvi=$('#calendar').classList.contains('cvical');const start=new Date(y,m,1-new Date(y,m,1).getDay());let cells='';
+for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);if(i>=35&&d.getMonth()!==m)break;const hs=hol(d);
+cells+=`<span class="qd${d.getMonth()!==m?' out':''}${ymd(d)===ymd(now)?' today':''}" title="${esc(hs.map(x=>x.n).join(', '))}"><b>${d.getDate()}</b>${hs.length&&d.getMonth()===m?`<i>${hs[0].e}</i>`:''}</span>`}
+el.innerHTML=`<div class="qcal${cvi?' cvi':''}"><div class="row" style="justify-content:space-between;align-items:center;margin:0 0 6px"><b class="qct">📅 ${MONTHS[m]} ${y}</b><button class="ghost qtog" aria-expanded="true">Hide calendar</button></div>
+<div class="qbody"><div class="qgrid qdow" aria-hidden="true">${DAYS.map(d=>`<span>${d.slice(0,3)}</span>`).join('')}</div><div class="qgrid">${cells}</div>
+<p class="qml">Months of the year</p><div class="qmonths">${MONTHS.map((M,i)=>`<span class="${i===m?'on':''}">${M.slice(0,3)}</span>`).join('')}</div>
+<p class="qml">Days of the week</p><div class="qmonths qdays">${DAYS.map((D,i)=>`<span class="${i===now.getDay()?'on':''}">${D}</span>`).join('')}</div></div></div><div class="qhost"></div>`;
+const tg=el.querySelector('.qtog');tg.onclick=()=>{const b=el.querySelector('.qbody');b.hidden=!b.hidden;tg.textContent=b.hidden?'Show calendar':'Hide calendar';tg.setAttribute('aria-expanded',!b.hidden)};
+quiz(el.querySelector('.qhost'),shuffle(qs).slice(0,8))}};
 $('#cQuiz').onclick=()=>openAct('calquiz',$('#cQuiz'));
 renderAll();
 }
