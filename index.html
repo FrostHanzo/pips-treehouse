@@ -922,12 +922,12 @@ function hush(){owlTalk(false);try{SAYTOK++}catch(e){}pvStop();try{speechSynthes
 /* ready-made recordings of the sentences Pip says most (made with the same Kokoro voice), so she answers instantly */
 const SPK={};const SPKG=new Map();
 const SPKM={};let SPKDEC=null;const spkDec=()=>SPKDEC||(SPKDEC=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,24000));
-function spkMan(v){if(!SPK[v])SPK[v]=fetch(new URL('speech/'+v+'.json?v=72',location.href)).then(r=>r.ok?r.json():null).then(j=>{if(!j)return null;const m=new Map();j.g.forEach((g,gi)=>g.forEach(([k,s,e])=>m.set(k,[gi,s,e])));SPKM[v]=m;return{m,n:j.g.length}}).catch(()=>{delete SPK[v];return null});return SPK[v]}
+function spkMan(v){if(!SPK[v])SPK[v]=fetch(new URL('speech/'+v+'.json?v=73',location.href)).then(r=>r.ok?r.json():null).then(j=>{if(!j)return null;const m=new Map();j.g.forEach((g,gi)=>g.forEach(([k,s,e])=>m.set(k,[gi,s,e])));SPKM[v]=m;return{m,n:j.g.length}}).catch(()=>{delete SPK[v];return null});return SPK[v]}
 /* load the list and the most-used recordings as soon as the page opens, before Kokoro itself is ready */
 function spkWarm(v){spkMan(v).then(man=>{if(man){spkGroup(v,0).catch(()=>{});if(man.n>1)spkGroup(v,1).catch(()=>{})}})}
 const spkAll=(v,tx)=>{const m=SPKM[v];if(!m)return false;const ss=tx.match(/[^.!?]+[.!?]*\s*/g)||[tx];return ss.every(s=>!s.trim()||m.has(s.trim()))};
 
-function spkGroup(v,gi){const k=v+gi;if(!SPKG.has(k)){SPKG.set(k,fetch(new URL('speech/'+v+'-'+gi+'.mp3?v=72',location.href)).then(r=>{if(!r.ok)throw new Error('speech '+r.status);return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>spkDec().decodeAudioData(ab,res,rej))).catch(e=>{SPKG.delete(k);throw e}));if(SPKG.size>12)SPKG.delete(SPKG.keys().next().value)}return SPKG.get(k)}
+function spkGroup(v,gi){const k=v+gi;if(!SPKG.has(k)){SPKG.set(k,fetch(new URL('speech/'+v+'-'+gi+'.mp3?v=73',location.href)).then(r=>{if(!r.ok)throw new Error('speech '+r.status);return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>spkDec().decodeAudioData(ab,res,rej))).catch(e=>{SPKG.delete(k);throw e}));if(SPKG.size>12)SPKG.delete(SPKG.keys().next().value)}return SPKG.get(k)}
 async function spkClip(v,s){const man=await spkMan(v);const hit=man&&man.m.get(s);if(!hit)return null;try{const buf=await spkGroup(v,hit[0]);return{buf,off:hit[1],dur:hit[2]-hit[1]}}catch(e){return null}}
 try{if(PV.want)spkWarm(PV.voice)}catch(e){}
 async function pvSay(text,rate=.95,onb,onend){pvStop();const tok=PV.token,ctx=pvCtx();const ls=Math.max(.6,Math.min(1.8,1/(rate*RATE)));
