@@ -827,12 +827,11 @@ body.cvical-on #bgfx{display:none!important}
 <h4 style="margin-top:14px">Owl buddy</h4><div class="bgopts" id="budOpts" style="grid-template-columns:1fr 1fr"><button class="bgo bud" data-bud="follow" aria-pressed="false"><i style="display:grid;place-items:center;font-size:22px;border:0">🦉➜</i>Follows the pointer</button><button class="bgo bud" data-bud="stay" aria-pressed="false"><i style="display:grid;place-items:center;font-size:22px;border:0">🦉</i>Stays in the corner</button></div>
 <div class="row"><button class="ghost" id="bgClose">Done</button></div></div>
 <div id="sndPop" hidden role="dialog" aria-label="Sound and voice settings"><h4>Sound and voice</h4>
-<label class="rb" style="margin:4px 0"><input type="checkbox" id="pvT"> 🦉 Use Pip's own voice (recommended)</label>
+<input type="checkbox" id="pvT" hidden checked>
 <label class="fl">Pip's talking voice (Kokoro)<select class="fi" id="pvVoice" aria-label="Pip's talking voice"></select></label>
 <p class="hint">🎤 Songs are always sung by Pip's singing voice, Hoshino Hanami. Kokoro does all of Pip's talking.</p>
 <p class="hint" id="pvStatus"></p>
-<label class="fl">Backup voice (from your device)<select class="voiceSel fi" aria-label="Backup voice"></select></label>
-<p class="hint" id="voiceTip"></p>
+<select class="voiceSel" hidden aria-hidden="true" tabindex="-1"></select><p class="hint" id="voiceTip" hidden></p>
 <div class="fl">Talking speed<div class="picks" id="rateP"><button class="pk" data-r="0.85">Slower</button><button class="pk" data-r="1">Normal</button><button class="pk" data-r="1.12">Faster</button></div></div>
 <label class="rb" style="margin:6px 0"><input type="checkbox" id="sfxT"> 🔔 Ding for correct answers</label>
 <div class="row"><button class="btn" id="vTest">▶ Hear Pip</button><button class="ghost" id="sndClose">Done</button></div></div>
@@ -874,7 +873,7 @@ const tidy=t=>String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u
 /* ---------- Pip's own voice: the free Kokoro voice (Apache-2.0), run in a background worker so the page stays smooth ---------- */
 const PV={want:true,state:'off',cfg:{audio:{sample_rate:24000}},ctx:null,src:null,cache:new Map(),prog:0,token:0,loading:null,worker:null,voice:'af_heart'};
 const PVOICES=[['af_heart','Heart (warm)'],['af_bella','Bella (bright)'],['bf_emma','Emma (British)'],['am_michael','Michael (a man\'s voice)']];
-try{PV.want=localStorage.getItem('pipNeural')!=='off';const v=localStorage.getItem('pipKVoice');if(PVOICES.some(x=>x[0]===v))PV.voice=v}catch(e){}
+try{PV.want=true;localStorage.removeItem('pipNeural');const v=localStorage.getItem('pipKVoice');if(PVOICES.some(x=>x[0]===v))PV.voice=v}catch(e){}
 try{caches.delete('pip-voice-v1')}catch(e){} /* frees the space the old Kristin voice used */
 const VBASE=new URL('kokoro/',location.href).href;
 function pvUI(){const b=$('#pvBadge');if(b){b.hidden=!(PV.want&&PV.state==='loading');b.querySelector('b').textContent=PV.prog+'%';b.querySelector('i').style.width=PV.prog+'%'}
@@ -923,12 +922,12 @@ function hush(){owlTalk(false);try{SAYTOK++}catch(e){}pvStop();try{speechSynthes
 /* ready-made recordings of the sentences Pip says most (made with the same Kokoro voice), so she answers instantly */
 const SPK={};const SPKG=new Map();
 const SPKM={};let SPKDEC=null;const spkDec=()=>SPKDEC||(SPKDEC=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,24000));
-function spkMan(v){if(!SPK[v])SPK[v]=fetch(new URL('speech/'+v+'.json?v=68',location.href)).then(r=>r.ok?r.json():null).then(j=>{if(!j)return null;const m=new Map();j.g.forEach((g,gi)=>g.forEach(([k,s,e])=>m.set(k,[gi,s,e])));SPKM[v]=m;return{m,n:j.g.length}}).catch(()=>{delete SPK[v];return null});return SPK[v]}
+function spkMan(v){if(!SPK[v])SPK[v]=fetch(new URL('speech/'+v+'.json?v=69',location.href)).then(r=>r.ok?r.json():null).then(j=>{if(!j)return null;const m=new Map();j.g.forEach((g,gi)=>g.forEach(([k,s,e])=>m.set(k,[gi,s,e])));SPKM[v]=m;return{m,n:j.g.length}}).catch(()=>{delete SPK[v];return null});return SPK[v]}
 /* load the list and the most-used recordings as soon as the page opens, before Kokoro itself is ready */
 function spkWarm(v){spkMan(v).then(man=>{if(man){spkGroup(v,0).catch(()=>{});if(man.n>1)spkGroup(v,1).catch(()=>{})}})}
 const spkAll=(v,tx)=>{const m=SPKM[v];if(!m)return false;const ss=tx.match(/[^.!?]+[.!?]*\s*/g)||[tx];return ss.every(s=>!s.trim()||m.has(s.trim()))};
 
-function spkGroup(v,gi){const k=v+gi;if(!SPKG.has(k)){SPKG.set(k,fetch(new URL('speech/'+v+'-'+gi+'.mp3?v=68',location.href)).then(r=>{if(!r.ok)throw new Error('speech '+r.status);return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>spkDec().decodeAudioData(ab,res,rej))).catch(e=>{SPKG.delete(k);throw e}));if(SPKG.size>12)SPKG.delete(SPKG.keys().next().value)}return SPKG.get(k)}
+function spkGroup(v,gi){const k=v+gi;if(!SPKG.has(k)){SPKG.set(k,fetch(new URL('speech/'+v+'-'+gi+'.mp3?v=69',location.href)).then(r=>{if(!r.ok)throw new Error('speech '+r.status);return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>spkDec().decodeAudioData(ab,res,rej))).catch(e=>{SPKG.delete(k);throw e}));if(SPKG.size>12)SPKG.delete(SPKG.keys().next().value)}return SPKG.get(k)}
 async function spkClip(v,s){const man=await spkMan(v);const hit=man&&man.m.get(s);if(!hit)return null;try{const buf=await spkGroup(v,hit[0]);return{buf,off:hit[1],dur:hit[2]-hit[1]}}catch(e){return null}}
 try{if(PV.want)spkWarm(PV.voice)}catch(e){}
 async function pvSay(text,rate=.95,onb,onend){pvStop();const tok=PV.token,ctx=pvCtx();const ls=Math.max(.6,Math.min(1.8,1/(rate*RATE)));
@@ -952,14 +951,13 @@ function bgSynth(list,ls){list.forEach(s=>{const k=PV.voice+'|'+ls.toFixed(2)+'|
 async function bgRun(){if(bgBusy||!PV.worker)return;bgBusy=true;while(BGQ.length&&PV.worker){const [k,s,ls]=BGQ.shift();if(PV.cache.has(k))continue;const saved=await PVDB.get(k);if(saved){PV.cache.set(k,saved);continue}
 try{const out=await new Promise((res,rej)=>{const id=++PV.wid;PV.wq.set(id,[res,rej]);PV.worker.postMessage({type:'synth',id,text:s,ls,voice:PV.voice,gen:1e12})});if(out&&out.length&&!out.some(isNaN)){PV.cache.set(k,out);PVDB.put(k,out)}}catch(e){}}bgBusy=false}
 function say(t,rate=.95,onb,onend){{const n=String(t).split(/\s+/).length;owlTalk(true,1500+n*520);const oe=onend;onend=(...a)=>{owlTalk(false);oe&&oe(...a)}}const my=++SAYTOK;
-if(PV.want){const tx=tidy(t);if(!tx)return;const ls=Math.max(.6,Math.min(1.8,1/(rate*RATE)));const sents=(tx.match(/[^.!?]+[.!?]*\s*/g)||[tx]).map(s=>s.trim()).filter(Boolean);
-const key=s=>PV.voice+'|'+ls.toFixed(2)+'|'+s,m=SPKM[PV.voice];const missing=sents.filter(s=>!(m&&m.has(s))&&!PV.cache.has(key(s)));
-const pip=()=>{try{speechSynthesis.cancel()}catch(e){}pvSay(tx,rate,onb,onend)};
-if(!missing.length){pip();return}
-if(PV.state==='ready'&&!hasDevVoice()){pip();return}
-if(PV.state==='ready'){pvStop();try{speechSynthesis.cancel()}catch(e){}
-Promise.race([Promise.all(missing.map(s=>PVDB.get(key(s)).then(v=>{if(v)PV.cache.set(key(s),v);return!!v}))),new Promise(r=>setTimeout(()=>r(null),160))]).then(ok=>{if(my!==SAYTOK)return;if(ok&&ok.every(Boolean))pip();else{devSay(t,rate,onb,onend);bgSynth(missing,ls)}});return}}
-devSay(t,rate,onb,onend)}
+const tx=tidy(t);if(!tx)return;try{speechSynthesis.cancel()}catch(e){}
+const sents=(tx.match(/[^.!?]+[.!?]*\s*/g)||[tx]).map(s=>s.trim()).filter(Boolean);
+const go=()=>{if(my===SAYTOK)pvSay(tx,rate,onb,onend)};
+const ready=()=>{const m=SPKM[PV.voice];return !!m&&sents.every(s=>m.has(s))};
+/* recorded sentences play at once; anything else is made by Pip's own voice (only Pip's voices are used, never the device's) */
+if(ready()||PV.state==='ready'){go();return}
+pvStop();spkMan(PV.voice).then(()=>{if(my!==SAYTOK)return;if(ready()||PV.state==='ready')go();else if(PV.state==='failed')devSay(t,rate,onb,onend);else (pvInit()||Promise.resolve()).then(()=>{if(PV.state==='ready')go();else if(PV.state==='failed'&&my===SAYTOK)devSay(t,rate,onb,onend)})})}
 function devSay(t,rate=.95,onb,onend){pvStop();try{speechSynthesis.cancel();const text=tidy(t);if(!text)return;
 const mk=s=>{const u=new SpeechSynthesisUtterance(s);u.rate=Math.max(.5,Math.min(1.6,rate*RATE));u.pitch=1;u.volume=1;u.lang=voice?voice.lang:'en-US';if(voice)u.voice=voice;return u};
 if(onb||text.length<120){const u=mk(text);if(onb)u.onboundary=onb;if(onend)u.onend=onend;speechSynthesis.speak(u);return}
@@ -991,7 +989,7 @@ $('#sndClose').onclick=()=>{pop.hidden=true;btn.setAttribute('aria-expanded',fal
 $('#rateP').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;RATE=+b.dataset.r;try{localStorage.setItem('pipRate',RATE)}catch(x){}sync();say('This is how fast I will talk.')};
 $('#pvVoice').innerHTML=PVOICES.map(([v,l])=>`<option value="${v}"${v===PV.voice?' selected':''}>${l}</option>`).join('');
 $('#pvVoice').onchange=e=>{pvSetVoice(e.target.value);say("Hi! I'm Pip. Do you like this voice?")};
-$('#pvT').checked=PV.want;$('#pvT').onchange=e=>{PV.want=e.target.checked;try{localStorage.setItem('pipNeural',PV.want?'on':'off')}catch(x){}if(PV.want)pvInit();pvUI()};
+$('#pvT').checked=true;
 $('#sfxT').onchange=e=>{SFX=e.target.checked;try{localStorage.setItem('pipSfx',SFX?'on':'off')}catch(x){}if(SFX)ding()};
 $('#vTest').onclick=()=>{say("Hi! I'm Pip. Great job today! Let's read a story together.")};}
 /* ding for correct answers */
