@@ -750,7 +750,7 @@ body.cvical-on #bgfx{display:none!important}
 <footer class="band"><div class="wrap">
 <p id="appRow" hidden><button class="appbtn" id="instBtn" hidden>⬇ Install Pip's Treehouse</button><button class="appbtn" id="offBtn">Get ready for offline</button><span id="offStat" role="status" aria-live="polite"></span><span id="iosTip" hidden>On iPad or iPhone: tap Share, then “Add to Home Screen”.</span></p>
 
-<p><b>For grown-ups:</b> Pip's Treehouse is free, with no ads, no accounts and no tracking. Nothing a child does here is sent anywhere. Saving is optional: you choose whether stars, creations and settings are remembered in this browser or start fresh each visit. <button class="gdlink" id="privBtn">Privacy and safety</button> · <button class="gdlink" id="a11yBtn">Accessibility</button> · <button class="gdlink" id="termsBtn">Terms of use</button></p>
+<p><b>For grown-ups:</b> Pip's Treehouse is free, with no ads, no accounts and no cookies. It keeps anonymous counts only (visits, installs, which games are played and which settings are picked), with nothing that identifies a child. Saving is optional: you choose whether stars, creations and settings are remembered in this browser or start fresh each visit. <button class="gdlink" id="privBtn">Privacy and safety</button> · <button class="gdlink" id="a11yBtn">Accessibility</button> · <button class="gdlink" id="termsBtn">Terms of use</button></p>
 <p style="font-size:13px"><b>Singing voice:</b> Vocal: Hoshino Hanami by Lotte V, a free <a href="https://github.com/openvpi/DiffSinger">DiffSinger</a> voice, sung with <a href="https://www.openutau.com/">OpenUtau</a>. Hanami sings every song (Slow mode uses a slowed-down copy of the same recording).</p>
 <p style="font-size:13px"><b>Pip's voice credits:</b> Pip talks with the free <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> voice model (Apache-2.0 license), run with <a href="https://github.com/hexgrad/kokoro">kokoro-js</a> and <a href="https://huggingface.co/docs/transformers.js">Transformers.js</a> (Apache-2.0), <a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a> (MIT license) and <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> (GPL-3.0; source code at that link).</p>
 <p style="font-size:13px"><b>Created by Matthew Dornick.</b> © 2026 Matthew Dornick. All rights reserved. Pip's Treehouse™ and Pip the owl are trademarks of Matthew Dornick. Videos in the Videos section belong to their creators and open on YouTube.</p>
@@ -775,12 +775,13 @@ body.cvical-on #bgfx{display:none!important}
 </div><div class="gbt"><button id="termsClose">Close</button></div></dialog>
 <dialog class="gdlg" id="privDlg" aria-labelledby="privT"><div class="gin">
 <h2 id="privT">Privacy and safety</h2>
-<p>This page is for parents, teachers and schools. Pip's Treehouse is built so that children's information never leaves the device they are using.</p>
+<p>This page is for parents, teachers and schools. Pip's Treehouse is built so that children's personal information never leaves the device they are using.</p>
 <h3>What we collect</h3>
-<ul><li><b>Nothing.</b> There are no accounts, sign-ups, names, emails, ads, cookies, analytics or trackers.</li>
+<ul><li><b>No personal information.</b> There are no accounts, sign-ups, names, emails, ads or cookies.</li>
+<li><b>Anonymous counts only.</b> To see how the site is used, it counts, with the privacy-friendly service GoatCounter: visits to each section, whether it was opened from the installed web app or a browser, app installs, which games are opened, and which settings are picked (saving on or off, Pip's voice, background, owl buddy, CVI colors changed). Nothing typed, said or made by a child is sent. No cookies or IDs are used, and GoatCounter does not keep anything that identifies a person; it can see the browser type and country, as any website can.</li>
 <li>The site never asks for a child's name, age, photo, voice, location or school.</li>
 <li>Pip's talking voice and singing voice run on the device itself; no speech or typing is sent to any server.</li>
-<li>The official address is <b>frosthanzo.github.io/pips-treehouse</b>. The site loads only from its own address. It makes no requests to other companies (no outside fonts, scripts or video players).</li></ul>
+<li>The official address is <b>frosthanzo.github.io/pips-treehouse</b>. The site loads only from its own address. The only request to another company is the anonymous count to GoatCounter (no outside fonts, scripts or video players).</li></ul>
 <h3>What is saved on this device</h3>
 <ul><li>Saving is optional. The first time, Pip asks “Would you like to save your progress?”. You can change the answer any time in ⚙️ Settings, under Saving.</li>
 <li>If you choose to save: stars, the child's owl and treehouse designs, calendar stickers and weather, and settings (sound and voice, background, CVI and calendar look) are remembered.</li>
@@ -793,7 +794,7 @@ body.cvical-on #bgfx{display:none!important}
 <ul><li>The Videos section links to videos on YouTube. Before any link leaves the site, a "Leaving Pip's Treehouse" screen asks a grown-up to check.</li>
 <li>YouTube has its own privacy rules. Schools may want to use YouTube Kids or their own approved video service.</li></ul>
 <h3>Laws and school rules</h3>
-<ul><li><b>COPPA</b> (children's online privacy): the site collects no personal information from children, so no parental consent is needed.</li>
+<ul><li><b>COPPA</b> (children's online privacy): the site collects no personal information from children (only anonymous counts with no identifiers), so no parental consent is needed.</li>
 <li><b>FERPA</b> (student records): the site creates and receives no student education records.</li>
 <li><b>CIPA</b> (school internet safety): the site has no chat, social features, ads or user-to-user contact, and works with school web filters.</li>
 <li><b>Accessibility</b>: built toward WCAG 2.1 AA, the standard used for ADA Title II and Section 508. See Accessibility.</li></ul>
@@ -869,6 +870,13 @@ body.cvical-on #bgfx{display:none!important}
 const PIP_PROG=['pipStars','pipMyOwl','pipOwlFamily','pipTreehouse','pipEvents','pipWeather'],PIP_SETS=['pipBg','pipCVI','pipKVoice','pipRate','pipSfx','pipVoice','pipBuddy','pipCalCVI'];
 let PIP_SAVE=null;try{PIP_SAVE=localStorage.getItem('pipSave')}catch(e){}
 try{if(PIP_SAVE!=='yes')PIP_PROG.forEach(k=>localStorage.removeItem(k));if(PIP_SAVE==='no')PIP_SETS.forEach(k=>localStorage.removeItem(k))}catch(e){}
+/* Anonymous counts (GoatCounter): no cookies, no IDs, nothing about the child. Only "this page/game was opened" style counts.
+   Set PIP_GC_CODE to the GoatCounter site code to switch it on; empty = off. Not counted on localhost or in automated browsers. */
+const PIP_GC_CODE='greninja';
+window.pipCount=(path,title,ev)=>{try{const q=new URLSearchParams(location.search).has('gctest');
+if(!PIP_GC_CODE||(!q&&(navigator.webdriver||/^(localhost|127\.|\[::1\])/.test(location.hostname))))return;
+const u=new URLSearchParams({p:path,t:title||path,e:ev?'true':'false',rnd:Math.random().toString(36).slice(2)});if(!ev&&document.referrer&&!document.referrer.startsWith(location.origin))u.set('r',document.referrer);
+const i=new Image();i.src='https://'+PIP_GC_CODE+'.goatcounter.com/count?'+u}catch(e){}};
 {
 const $=s=>document.querySelector(s);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -913,7 +921,7 @@ w.onerror=e=>{if(e&&e.preventDefault)e.preventDefault();fail(new Error('voice wo
 w.postMessage({type:'init',voice:PV.voice})})}
 function pvInit(){if(PV.loading)return PV.loading;PV.state='loading';PV.prog=0;pvUI();
 PV.loading=(async()=>{try{PV.worker=await pvWorker();PV.state='ready';PV.prog=100}catch(e){PV.state='failed';PV.err=String(e&&e.message||e);console.warn("Pip's voice:",e)}pvUI()})();return PV.loading}
-function pvSetVoice(v){PV.voice=v;spkWarm(v);try{localStorage.setItem('pipKVoice',v)}catch(e){}PV.cache.clear();SONGCLIPS.clear();if(PV.worker)PV.worker.postMessage({type:'voice',voice:v})}
+function pvSetVoice(v){if(v!==PV.voice)pipCount('setting/voice-'+v,'Setting: voice '+v,true);PV.voice=v;spkWarm(v);try{localStorage.setItem('pipKVoice',v)}catch(e){}PV.cache.clear();SONGCLIPS.clear();if(PV.worker)PV.worker.postMessage({type:'voice',voice:v})}
 /* everything Pip says live is also kept on this device (IndexedDB), so a sentence is only ever made once */
 const PVDB=(()=>{let p=null;const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open('pipVoice',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
 return{get:k=>open().then(db=>new Promise(res=>{try{const q=db.transaction('a').objectStore('a').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})).catch(()=>null),
@@ -1005,12 +1013,12 @@ $('#setX').onclick=shut;$('#setDone').onclick=shut;
 $('#setErase').onclick=()=>$('#privErase').click();
 $('#setCvi').onclick=()=>{shut();location.hash='#cvi'};$('#setA11y').onclick=()=>{shut();$('#a11yDlg').showModal()};$('#setPriv').onclick=()=>{shut();$('#privDlg').showModal()};}
 {const marks=()=>{document.querySelectorAll('.sv').forEach(b=>{const on=b.dataset.sv===PIP_SAVE;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const n=$('#saveNow');if(n)n.textContent=PIP_SAVE==='yes'?'Saving is ON: your progress is kept on this device.':PIP_SAVE==='no'?'Saving is OFF: every visit starts fresh.':'You have not chosen yet, so progress starts fresh each visit.'};
-const setSave=v=>{PIP_SAVE=v;try{localStorage.setItem('pipSave',v)}catch(e){}marks();say(v==='yes'?'Okay! I will remember your progress on this device.':'Okay! Every visit will start fresh.')};
+const setSave=v=>{pipCount('setting/save-'+v,v==='yes'?'Setting: saving on':'Setting: saving off',true);PIP_SAVE=v;try{localStorage.setItem('pipSave',v)}catch(e){}marks();say(v==='yes'?'Okay! I will remember your progress on this device.':'Okay! Every visit will start fresh.')};
 $('#saveOpts').onclick=e=>{const b=e.target.closest('.sv');if(b)setSave(b.dataset.sv)};marks();
 const dlg=$('#saveDlg');const ans=v=>{try{dlg.close()}catch(e){dlg.removeAttribute('open')}setSave(v)};$('#saveYes').onclick=()=>ans('yes');$('#saveNo').onclick=()=>ans('no');
 if(!PIP_SAVE)setTimeout(()=>{if(PIP_SAVE||document.querySelector('dialog[open]'))return;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}say('Would you like to save your progress?')},1500)}
 $('#budOpts').onclick=e=>{const b=e.target.closest('.bud');if(b&&window.setBuddyMode)window.setBuddyMode(b.dataset.bud)};
-$('#bgOpts').onclick=e=>{const b=e.target.closest('.bgo');if(!b)return;cur=b.dataset.bg;try{localStorage.setItem('pipBg',cur)}catch(x){}apply(cur)};}
+$('#bgOpts').onclick=e=>{const b=e.target.closest('.bgo');if(!b)return;cur=b.dataset.bg;try{localStorage.setItem('pipBg',cur)}catch(x){}apply(cur);pipCount('setting/bg-'+cur,'Setting: background '+cur,true)};}
 /* grown-up pages and the leaving-site check */
 {const P=$('#privDlg'),A=$('#a11yDlg'),L=$('#leaveDlg');let href='';
 $('#privBtn').onclick=()=>P.showModal();$('#a11yBtn').onclick=()=>A.showModal();{const T=$('#termsDlg');$('#termsBtn').onclick=()=>T.showModal();$('#termsClose').onclick=()=>T.close();T.addEventListener('click',e=>{if(e.target===T)T.close()})}$('#privClose').onclick=()=>P.close();$('#a11yClose').onclick=()=>A.close();
@@ -1832,7 +1840,7 @@ const aim=(cx,cy)=>{if(mode==='stay')return;tx=cx+18;ty=cy+14;lastMove=Date.now(
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')aim(e.clientX,e.clientY)},{passive:true});
 addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')aim(e.clientX-50,e.clientY-90)},{passive:true});
 addEventListener('resize',()=>{if(mode==='stay')home()});
-window.setBuddyMode=m=>{mode=m;try{localStorage.setItem('pipBuddy',m)}catch(e){}if(m==='stay')home();document.querySelectorAll('.bud').forEach(b=>{const on=b.dataset.bud===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})};
+window.setBuddyMode=m=>{if(m!==mode)pipCount('setting/buddy-'+m,'Setting: owl buddy '+m,true);mode=m;try{localStorage.setItem('pipBuddy',m)}catch(e){}if(m==='stay')home();document.querySelectorAll('.bud').forEach(b=>{const on=b.dataset.bud===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})};
 if(mode==='stay')home();setTimeout(()=>window.setBuddyMode(mode),0);
 let lastP=0;const tick=()=>{if(mode==='stay')home();const dx=tx-x,dy=ty-y,dist=Math.hypot(dx,dy);const k=calm?1:({calm:.05,normal:.09,zippy:.18}[OWL.speed]||.09);x+=dx*k;y+=dy*k;
 const tr=TRAILS[OWL.trail];if(tr&&!calm&&dist>14&&Date.now()-lastP>55){lastP=Date.now();const p=document.createElement('span');p.className='trailp';p.textContent=pick(tr);const sz=OWL.size;p.style.left=(x+sz*.2+rnd(sz*.5))+'px';p.style.top=(y+sz*.7)+'px';p.style.setProperty('--tx',(rnd(30)-15)+'px');p.style.setProperty('--ty',(10+rnd(25))+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),950)}
@@ -2003,7 +2011,7 @@ window.PUZZLE_LIST={MATCH,SCENES};
 }
 
 const ov=$('#ov');let body=$('#ovBody'),lastBtn=null;
-function openAct(id,btn){const a=ACTS[id];if(!a)return;$('#ov .panel').classList.remove('pz-wide');lastBtn=btn;$('#ovTitle').textContent=a.t;try{$('#ovOwl').innerHTML=window.myOwlArt?myOwlArt('ov'):'';$('#ovVname').textContent=(window.myOwlName?myOwlName():'Pip')+"'s"}catch(e){}const fresh=document.createElement('div');fresh.id='ovBody';body.replaceWith(fresh);body=fresh;ov.hidden=false;document.body.style.overflow='hidden';a.run(body);$('#ovClose').focus()}
+function openAct(id,btn){const a=ACTS[id];if(!a)return;pipCount('play/'+id,'Played: '+a.t,true);$('#ov .panel').classList.remove('pz-wide');lastBtn=btn;$('#ovTitle').textContent=a.t;try{$('#ovOwl').innerHTML=window.myOwlArt?myOwlArt('ov'):'';$('#ovVname').textContent=(window.myOwlName?myOwlName():'Pip')+"'s"}catch(e){}const fresh=document.createElement('div');fresh.id='ovBody';body.replaceWith(fresh);body=fresh;ov.hidden=false;document.body.style.overflow='hidden';a.run(body);$('#ovClose').focus()}
 function closeAct(){if(stopSong){stopSong();stopSong=null}ov.hidden=true;document.body.style.overflow='';clearInterval(timer);hush();if(lastBtn)lastBtn.focus()}
 document.querySelectorAll('.act').forEach(b=>b.onclick=()=>openAct(b.dataset.a,b));
 $('#ovClose').onclick=closeAct;
@@ -2073,7 +2081,7 @@ window.PIPCAL={hol,evOn,WX,save,DAYS,MONTHS,ymd,renderAll};
 {const sec=$('#calendar'),lb=$('#cCviLook');const setLook=on=>{sec.classList.toggle('cvical',on);lb.setAttribute('aria-pressed',on);lb.textContent=on?'👁️ CVI look: on':'👁️ CVI look';$('#cCviHint').hidden=!on;try{localStorage.setItem('pipCalCVI',on?'1':'0')}catch(e){}sync()};
 const sync=()=>document.body.classList.toggle('cvical-on',sec.classList.contains('cvical')&&location.hash==='#calendar');
 let on0=false;try{on0=localStorage.getItem('pipCalCVI')==='1'}catch(e){}setLook(on0);addEventListener('hashchange',sync);
-lb.onclick=()=>{const on=!sec.classList.contains('cvical');setLook(on);say(on?'The calendar is in the CVI look.':'The calendar is back to normal.')};window.setCalCviLook=setLook}$('#cCvi').onclick=()=>window.openCviCal&&window.openCviCal('today');
+lb.onclick=()=>{const on=!sec.classList.contains('cvical');setLook(on);pipCount('setting/cal-cvi-'+(on?'on':'off'),'Setting: calendar CVI look '+(on?'on':'off'),true);say(on?'The calendar is in the CVI look.':'The calendar is back to normal.')};window.setCalCviLook=setLook}$('#cCvi').onclick=()=>window.openCviCal&&window.openCviCal('today');
 $('#cDays').onclick=e=>{if(suppress)return;const b=e.target.closest('.day');if(!b)return;if(armed){const t=armed;arm(t);namer(t,b.dataset.d);sel=parse(b.dataset.d);renderGrid();return}sel=parse(b.dataset.d);if(sel.getMonth()!==view.getMonth())view=new Date(sel.getFullYear(),sel.getMonth(),1);renderGrid();renderDay()};
 $('#cPrev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderGrid()};
 $('#cNext').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderGrid()};
@@ -2189,7 +2197,7 @@ const BGS=[['#000000','Black'],['#0a1a3f','Dark blue'],['#24003d','Dark purple']
 const OUTW=[[0,'None'],[1,'Thin'],[2,'Medium'],[3,'Thick']];
 const light=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return(.299*r+.587*g+.114*b)>150};
 let S={c:'#8a7200',m:'glow',w:'after',s:'big',r:1,tab:'books',bg:'#000000',wc:'auto',oc:'#ffffff',ow:0};try{Object.assign(S,JSON.parse(localStorage.getItem('pipCVI')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('pipCVI',JSON.stringify(S))}catch(e){}};
+let cvT=0;const save=()=>{try{localStorage.setItem('pipCVI',JSON.stringify(S))}catch(e){}clearTimeout(cvT);cvT=setTimeout(()=>pipCount('setting/cvi-colors','Setting: CVI colors changed',true),4000)};
 const icon=(n,cls='')=>`<svg class="${cls}" viewBox="0 0 200 200" aria-hidden="true">${(CVI_ICON[n]||CVI_ICON.star)(S.c)}</svg>`;
 const seg=(key,opts)=>opts.map(([v,l])=>`<button class="cvb${S[key]===v?' on':''}" data-k="${key}" data-v="${v}" aria-pressed="${S[key]===v}">${l}</button>`).join('');
 const set=$('#cviSet'),shelf=$('#cviShelf'),rd=$('#cviReader');
@@ -2314,7 +2322,10 @@ paint()}
 screens.filter(s=>s.dataset.screen!=='home').forEach(s=>{const w=s.querySelector('.wrap');w.insertAdjacentHTML('afterbegin','<div class="backrow"><a href="#home">← Back to main menu</a></div>')});
 const show=()=>{const n=location.hash.slice(1);const cur=names.includes(n)?n:'home';screens.forEach(s=>s.hidden=s.dataset.screen!==cur);if(cur==='home'){const g=$('#mgrid');g.classList.remove('anim');void g.offsetWidth;g.classList.add('anim')}$('#navBack').hidden=cur==='home';window.scrollTo(0,0);
 const t=screens.find(s=>s.dataset.screen===cur);const h2=t&&t.querySelector('h1,h2');document.title=cur==='home'?"Pip's Treehouse":`${h2?h2.textContent:''} · Pip's Treehouse`};
-addEventListener('hashchange',show);show()}
+addEventListener('hashchange',show);show();
+{const sect=()=>{const n=location.hash.slice(1);return /^[a-z0-9-]{1,30}$/.test(n)?n:''};pipCount('/'+sect(),document.title);
+{const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;pipCount(sa?'open/app':'open/browser',sa?'Opened from the installed web app':'Opened in a browser',true)}
+let last=sect();addEventListener('hashchange',()=>{const n=sect();if(n!==last){last=n;pipCount('/'+n,n?'Section: '+n:document.title)}})}}
 }
 </script>
 <div id="updBar" hidden role="status" aria-live="polite"><span>New version of Pip's Treehouse ready</span><button id="updBtn">Tap to update</button></div>
@@ -2330,7 +2341,7 @@ addEventListener('hashchange',show);show()}
   if(ios&&!standalone)$('#iosTip').hidden=false;
   let deferred=null;
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;inst.hidden=false});
-  addEventListener('appinstalled',()=>{inst.hidden=true;deferred=null;download()});
+  addEventListener('appinstalled',()=>{inst.hidden=true;deferred=null;download();pipCount('install','Web app installed',true)});
   inst.onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;inst.hidden=true};
   let reg=null,reloading=false;const hadCtl=!!navigator.serviceWorker.controller;
   function send(m){const sw=navigator.serviceWorker.controller||(reg&&reg.active);if(sw)sw.postMessage(m)}
