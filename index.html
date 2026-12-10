@@ -214,8 +214,15 @@ body.cvi-on #buddy{filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shado
 :root[data-bg=dark]{color-scheme:dark;--bg:#0e1426;--ink:#eef2ff;--soft:#b7c0d8;--card:#1a2340;--line:#2c3760;--sky:#16224a;--glyph:.45}
 :root[data-bg=semi] #bgfx span,:root[data-bg=dark] #bgfx span{filter:brightness(1.45) saturate(1.15);text-shadow:0 0 12px rgba(255,255,255,.25)}
 :root[data-theme=dark]:not([data-bg]) #bgfx span{filter:brightness(1.45) saturate(1.15)}
-#bgPop{position:fixed;top:70px;right:max(5vw,16px);z-index:30;width:min(340px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.25)}
-#bgPop[hidden]{display:none}#bgPop h4{font:800 22px "Baloo 2",Nunito,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;margin:0 0 10px}
+#setPop{position:fixed;top:70px;right:max(5vw,16px);z-index:45;width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 90px);overflow:auto;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:22px;padding:14px 16px 16px;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+#setPop[hidden],.stp[hidden]{display:none}.sthd{display:flex;align-items:center;justify-content:space-between}.sthd h3{margin:0;font:800 24px "Baloo 2",Nunito,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif}
+.sthd .x{border:0;background:var(--line);color:var(--ink);border-radius:99px;width:40px;height:40px;font-size:22px;cursor:pointer}
+.sttabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 14px}.stt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:6px 2px;font-size:20px;display:grid;justify-items:center;gap:2px;cursor:pointer;min-height:56px}
+.stt span{font-size:12.5px;font-weight:800;line-height:1.1}.stt[aria-selected=true]{background:var(--g35);border-color:var(--g35);color:#fff}
+#setErase{border:0;border-radius:99px;background:#b42318;color:#fff;font-weight:800;padding:10px 16px;min-height:44px;cursor:pointer}
+.stlinks{display:grid;gap:8px}.stlinks .ghost{text-align:left}.stfoot{justify-content:flex-end;margin-top:12px}
+.setbtn{padding:0 14px;font-size:18px;font-weight:800;display:inline-flex;align-items:center;gap:4px}.setbtn span{font-size:15px}@media(max-width:520px){.setbtn span{display:none}.setbtn{padding:0}}
+#setPop h4{font:800 22px "Baloo 2",Nunito,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;margin:0 0 10px}
 .bgopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
 .bgo{border:2px solid var(--line);border-radius:14px;padding:8px;background:var(--card);color:var(--ink);font-weight:800;font-size:14px;display:grid;gap:6px;justify-items:center;min-height:44px;cursor:pointer}
 .bgo i{display:block;width:100%;height:34px;border-radius:9px;border:1px solid rgba(0,0,0,.15)}
@@ -224,8 +231,6 @@ body.cvi-on #buddy{filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shado
 #pvBadge{position:fixed;left:16px;bottom:16px;z-index:35;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:800;font-size:14px;display:grid;gap:6px;box-shadow:0 8px 24px rgba(0,0,0,.2);width:min(260px,calc(100vw - 32px))}
 #pvBadge[hidden]{display:none}.pvtrack{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.pvtrack i{display:block;height:100%;width:0;background:var(--g35);transition:width .3s}
 .sndbtn{border:0;border-radius:99px;background:var(--line);color:var(--ink);min-width:44px;min-height:44px;font-size:20px}
-#sndPop{position:fixed;top:70px;right:max(5vw,16px);z-index:30;width:min(340px,calc(100vw - 32px));background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.25)}
-#sndPop h4{font:800 22px "Baloo 2",Nunito,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;margin:0 0 6px}#sndPop[hidden]{display:none}
 #rateP .pk.on{background:var(--g35);color:#fff}
 /* owl maker */
 #treePrev{display:block;width:100%;height:auto;border-radius:20px}.treestage{padding:12px}
@@ -541,7 +546,7 @@ body.cvical-on #bgfx{display:none!important}
 <header><nav class="nav" aria-label="Main">
 <a class="logo" href="#home"><svg><use href="#owl"/></svg>Pip's Treehouse</a>
 <a class="g backbtn" id="navBack" href="#home" hidden>← Main menu</a>
-<button class="sndbtn" id="bgBtn" aria-label="Background color" aria-expanded="false">🎨</button><button class="sndbtn" id="sndBtn" aria-label="Sound and voice settings" aria-expanded="false">🔊</button><span class="pill" title="Stars earned on this device">★ <span id="stars">0</span></span>
+<button class="sndbtn setbtn" id="setBtn" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false">⚙️<span> Settings</span></button><span class="pill" title="Stars earned on this device">★ <span id="stars">0</span></span>
 </nav></header>
 
 <main id="top">
@@ -745,7 +750,7 @@ body.cvical-on #bgfx{display:none!important}
 <footer class="band"><div class="wrap">
 <p id="appRow" hidden><button class="appbtn" id="instBtn" hidden>⬇ Install Pip's Treehouse</button><button class="appbtn" id="offBtn">Get ready for offline</button><span id="offStat" role="status" aria-live="polite"></span><span id="iosTip" hidden>On iPad or iPhone: tap Share, then “Add to Home Screen”.</span></p>
 
-<p><b>For grown-ups:</b> Pip's Treehouse is free, with no ads, no accounts and no tracking. Nothing a child does here is sent anywhere. Stars and creations start fresh each time the site opens; only settings are remembered, in this browser. <button class="gdlink" id="privBtn">Privacy and safety</button> · <button class="gdlink" id="a11yBtn">Accessibility</button> · <button class="gdlink" id="termsBtn">Terms of use</button></p>
+<p><b>For grown-ups:</b> Pip's Treehouse is free, with no ads, no accounts and no tracking. Nothing a child does here is sent anywhere. Saving is optional: you choose whether stars, creations and settings are remembered in this browser or start fresh each visit. <button class="gdlink" id="privBtn">Privacy and safety</button> · <button class="gdlink" id="a11yBtn">Accessibility</button> · <button class="gdlink" id="termsBtn">Terms of use</button></p>
 <p style="font-size:13px"><b>Singing voice:</b> Vocal: Hoshino Hanami by Lotte V, a free <a href="https://github.com/openvpi/DiffSinger">DiffSinger</a> voice, sung with <a href="https://www.openutau.com/">OpenUtau</a>. Hanami sings every song (Slow mode uses a slowed-down copy of the same recording).</p>
 <p style="font-size:13px"><b>Pip's voice credits:</b> Pip talks with the free <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> voice model (Apache-2.0 license), run with <a href="https://github.com/hexgrad/kokoro">kokoro-js</a> and <a href="https://huggingface.co/docs/transformers.js">Transformers.js</a> (Apache-2.0), <a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a> (MIT license) and <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> (GPL-3.0; source code at that link).</p>
 <p style="font-size:13px"><b>Created by Matthew Dornick.</b> © 2026 Matthew Dornick. All rights reserved. Pip's Treehouse™ and Pip the owl are trademarks of Matthew Dornick. Videos in the Videos section belong to their creators and open on YouTube.</p>
@@ -777,8 +782,9 @@ body.cvical-on #bgfx{display:none!important}
 <li>Pip's talking voice and singing voice run on the device itself; no speech or typing is sent to any server.</li>
 <li>The official address is <b>frosthanzo.github.io/pips-treehouse</b>. The site loads only from its own address. It makes no requests to other companies (no outside fonts, scripts or video players).</li></ul>
 <h3>What is saved on this device</h3>
-<ul><li>Only settings are remembered: sound and voice, background choice and CVI settings.</li>
-<li>Stars, the child's owl and treehouse designs, and calendar stickers are cleared every time the site is opened, so each visit starts fresh.</li>
+<ul><li>Saving is optional. The first time, Pip asks “Would you like to save your progress?”. You can change the answer any time in ⚙️ Settings, under Saving.</li>
+<li>If you choose to save: stars, the child's owl and treehouse designs, calendar stickers and weather, and settings (sound and voice, background, CVI and calendar look) are remembered.</li>
+<li>If you choose not to save: everything starts fresh every time the site is opened, settings included. Until you answer, progress starts fresh and only settings are kept.</li>
 <li>This is kept in the browser's own storage on this device only. We cannot see it, and it is never shared.</li>
 <li>Calendar birthday stickers can hold a name while the site is open. We suggest first names or nicknames only.</li>
 <li>If you install the app or tap “Get ready for offline”, the site's own files (Pip's voice, songs and pictures) are stored on this device so it works without internet. This holds no information about the child. The app checks this website for updates and asks before using a new version.</li>
@@ -793,13 +799,18 @@ body.cvical-on #bgfx{display:none!important}
 <li><b>Accessibility</b>: built toward WCAG 2.1 AA, the standard used for ADA Title II and Section 508. See Accessibility.</li></ul>
 <p style="font-size:14px;color:var(--soft)">Questions? Contact the person or school that shared this site with you. Last reviewed December 2026.</p>
 </div><div class="gbt"><button class="warn" id="privErase">Erase everything saved on this device</button><button id="privClose">Close</button></div></dialog>
+<dialog class="gdlg" id="saveDlg" aria-labelledby="saveT"><div class="gin" style="text-align:center">
+<p style="font-size:54px;margin:0" aria-hidden="true">💾</p><h2 id="saveT">Would you like to save your progress?</h2>
+<p>Pip can remember your stars, your owl, your treehouse, calendar stickers and your settings on this device, so they are still here next time.</p>
+<p style="font-size:15px;color:var(--soft)">It stays on this device only. Nothing is sent anywhere. You can change this any time in ⚙️ Settings.</p>
+</div><div class="gbt" style="justify-content:center;flex-wrap:wrap"><button id="saveYes" style="background:#2f9e44;color:#fff;border-color:#2f9e44">✓ Yes, save my progress</button><button id="saveNo">No, start fresh each time</button></div></dialog>
 <dialog class="gdlg" id="a11yDlg" aria-labelledby="a11yT"><div class="gin">
 <h2 id="a11yT">Accessibility</h2>
 <p>Pip's Treehouse aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA.</p>
 <h3>What is built in</h3>
 <ul><li>Every activity works with a keyboard or switch (Tab, Enter, Space, arrow keys, Esc), with a visible focus ring and a "Skip to main content" link.</li>
 <li>Pip reads text aloud; song lyrics are shown on screen as they are sung.</li>
-<li>Text and buttons meet AA color contrast; the 🎨 menu offers light, grey and dark backgrounds.</li>
+<li>Text and buttons meet AA color contrast; ⚙️ Settings (Look) offers light, grey and dark backgrounds.</li>
 <li>Animations calm down when the device's "reduce motion" setting is on.</li>
 <li>The CVI section offers black backgrounds, one picture at a time, a chosen highlight color, bigger words and no movement options.</li>
 <li>Buttons are large and spaced for small hands and touch screens.</li></ul>
@@ -816,7 +827,21 @@ body.cvical-on #bgfx{display:none!important}
 <div id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovTitle">
 <div class="panel"><div class="ph"><span class="ovowl" id="ovOwl" aria-hidden="true"></span><h3 id="ovTitle"></h3><label class="vlab"><span id="ovVname">Pip's</span> voice <select id="voiceSel" class="voiceSel" aria-label="Pip's voice"></select></label><button class="x" id="ovClose" aria-label="Close">×</button></div><div id="ovBody"></div></div>
 </div>
-<div id="bgPop" hidden role="dialog" aria-label="Background color"><h4>Background</h4>
+<div id="setPop" hidden role="dialog" aria-labelledby="setT">
+<div class="sthd"><h3 id="setT">⚙️ Settings</h3><button class="x" id="setX" aria-label="Close settings">×</button></div>
+<div class="sttabs" role="tablist" aria-label="Settings sections">
+<button role="tab" class="stt" data-st="snd" aria-selected="true">🔊<span>Sound</span></button><button role="tab" class="stt" data-st="look" aria-selected="false">🎨<span>Look</span></button><button role="tab" class="stt" data-st="save" aria-selected="false">💾<span>Saving</span></button><button role="tab" class="stt" data-st="more" aria-selected="false">👁️<span>CVI &amp; more</span></button>
+</div>
+<div class="stp" data-st="snd" role="tabpanel" id="sndPop"><h4>Sound and voice</h4>
+<input type="checkbox" id="pvT" hidden checked>
+<label class="fl">Pip's talking voice (Kokoro)<select class="fi" id="pvVoice" aria-label="Pip's talking voice"></select></label>
+<p class="hint">🎤 Songs are always sung by Pip's singing voice, Hoshino Hanami. Kokoro does all of Pip's talking.</p>
+<p class="hint" id="pvStatus"></p>
+<select class="voiceSel" hidden aria-hidden="true" tabindex="-1"></select><p class="hint" id="voiceTip" hidden></p>
+<div class="fl">Talking speed<div class="picks" id="rateP"><button class="pk" data-r="0.85">Slower</button><button class="pk" data-r="1">Normal</button><button class="pk" data-r="1.12">Faster</button></div></div>
+<label class="rb" style="margin:6px 0"><input type="checkbox" id="sfxT"> 🔔 Ding for correct answers</label>
+<div class="row"><button class="btn" id="vTest">▶ Hear Pip</button></div></div>
+<div class="stp" data-st="look" role="tabpanel" id="bgPop" hidden><h4>Background</h4>
 <div class="bgopts" id="bgOpts">
 <button class="bgo" data-bg="auto"><i style="background:linear-gradient(135deg,#ffffff 50%,#10172a 50%)"></i>Auto</button>
 <button class="bgo" data-bg="light"><i style="background:#ffffff"></i>Light</button>
@@ -825,22 +850,25 @@ body.cvical-on #bgfx{display:none!important}
 <button class="bgo" data-bg="dark"><i style="background:#0e1426"></i>Dark</button>
 </div><p class="hint" style="margin:10px 0 0">Auto matches your device's light or dark setting. Your choice is saved on this device.</p>
 <h4 style="margin-top:14px">Owl buddy</h4><div class="bgopts" id="budOpts" style="grid-template-columns:1fr 1fr"><button class="bgo bud" data-bud="follow" aria-pressed="false"><i style="display:grid;place-items:center;font-size:22px;border:0">🦉➜</i>Follows the pointer</button><button class="bgo bud" data-bud="stay" aria-pressed="false"><i style="display:grid;place-items:center;font-size:22px;border:0">🦉</i>Stays in the corner</button></div>
-<div class="row"><button class="ghost" id="bgClose">Done</button></div></div>
-<div id="sndPop" hidden role="dialog" aria-label="Sound and voice settings"><h4>Sound and voice</h4>
-<input type="checkbox" id="pvT" hidden checked>
-<label class="fl">Pip's talking voice (Kokoro)<select class="fi" id="pvVoice" aria-label="Pip's talking voice"></select></label>
-<p class="hint">🎤 Songs are always sung by Pip's singing voice, Hoshino Hanami. Kokoro does all of Pip's talking.</p>
-<p class="hint" id="pvStatus"></p>
-<select class="voiceSel" hidden aria-hidden="true" tabindex="-1"></select><p class="hint" id="voiceTip" hidden></p>
-<div class="fl">Talking speed<div class="picks" id="rateP"><button class="pk" data-r="0.85">Slower</button><button class="pk" data-r="1">Normal</button><button class="pk" data-r="1.12">Faster</button></div></div>
-<label class="rb" style="margin:6px 0"><input type="checkbox" id="sfxT"> 🔔 Ding for correct answers</label>
-<div class="row"><button class="btn" id="vTest">▶ Hear Pip</button><button class="ghost" id="sndClose">Done</button></div></div>
+</div>
+<div class="stp" data-st="save" role="tabpanel" hidden><h4>Save my progress on this device</h4>
+<p class="hint" style="margin:0 0 10px">Turn this on to keep stars, your owl, your treehouse, calendar stickers and settings for next time. Turn it off to start fresh every visit. It stays on this device only.</p>
+<div class="bgopts" id="saveOpts" style="grid-template-columns:1fr 1fr"><button class="bgo sv" data-sv="yes" aria-pressed="false"><i style="display:grid;place-items:center;font-size:22px;border:0">💾</i>Yes, save it</button><button class="bgo sv" data-sv="no" aria-pressed="false"><i style="display:grid;place-items:center;font-size:22px;border:0">🌱</i>No, start fresh</button></div>
+<p class="hint" id="saveNow" style="margin:10px 0 0"></p>
+<div class="row" style="margin-top:12px"><button class="warn" id="setErase">🗑️ Erase everything saved now</button></div></div>
+<div class="stp" data-st="more" role="tabpanel" hidden><h4>CVI and more</h4>
+<div class="stlinks"><button class="ghost" id="setCvi">👁️ CVI colors and outline settings</button><button class="ghost" id="setA11y">♿ Accessibility</button><button class="ghost" id="setPriv">🔒 Privacy, for grown-ups</button></div></div>
+<div class="row stfoot"><button class="ghost" id="setDone">Done</button></div></div>
 <div id="pvBadge" hidden aria-live="polite"><span>🦉 Getting Pip's voice ready <b>0%</b></span><span class="pvtrack"><i></i></span></div>
 <div id="toast" aria-live="polite"><svg viewBox="0 0 34 38"><use href="#myowl" width="34" height="38"/></svg><span id="toastT">+1 star!</span></div>
 
 <script>
 /* fresh start every visit: stars and everything a child makes (owls, treehouse, calendar stickers, weather) are cleared when the site opens. Settings (sound, voice, background, CVI) are kept. */
-try{['pipStars','pipMyOwl','pipOwlFamily','pipTreehouse','pipEvents','pipWeather'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+/* Saving is optional. pipSave: 'yes' = keep progress and settings on this device; 'no' = start fresh every visit (progress and settings);
+   not answered yet = start fresh but keep settings, and ask "Would you like to save your progress?" */
+const PIP_PROG=['pipStars','pipMyOwl','pipOwlFamily','pipTreehouse','pipEvents','pipWeather'],PIP_SETS=['pipBg','pipCVI','pipKVoice','pipRate','pipSfx','pipVoice','pipBuddy','pipCalCVI'];
+let PIP_SAVE=null;try{PIP_SAVE=localStorage.getItem('pipSave')}catch(e){}
+try{if(PIP_SAVE!=='yes')PIP_PROG.forEach(k=>localStorage.removeItem(k));if(PIP_SAVE==='no')PIP_SETS.forEach(k=>localStorage.removeItem(k))}catch(e){}
 {
 const $=s=>document.querySelector(s);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -922,12 +950,12 @@ function hush(){owlTalk(false);try{SAYTOK++}catch(e){}pvStop();try{speechSynthes
 /* ready-made recordings of the sentences Pip says most (made with the same Kokoro voice), so she answers instantly */
 const SPK={};const SPKG=new Map();
 const SPKM={};let SPKDEC=null;const spkDec=()=>SPKDEC||(SPKDEC=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,24000));
-function spkMan(v){if(!SPK[v])SPK[v]=fetch(new URL('speech/'+v+'.json?v=73',location.href)).then(r=>r.ok?r.json():null).then(j=>{if(!j)return null;const m=new Map();j.g.forEach((g,gi)=>g.forEach(([k,s,e])=>m.set(k,[gi,s,e])));SPKM[v]=m;return{m,n:j.g.length}}).catch(()=>{delete SPK[v];return null});return SPK[v]}
+function spkMan(v){if(!SPK[v])SPK[v]=fetch(new URL('speech/'+v+'.json?v=74',location.href)).then(r=>r.ok?r.json():null).then(j=>{if(!j)return null;const m=new Map();j.g.forEach((g,gi)=>g.forEach(([k,s,e])=>m.set(k,[gi,s,e])));SPKM[v]=m;return{m,n:j.g.length}}).catch(()=>{delete SPK[v];return null});return SPK[v]}
 /* load the list and the most-used recordings as soon as the page opens, before Kokoro itself is ready */
 function spkWarm(v){spkMan(v).then(man=>{if(man){spkGroup(v,0).catch(()=>{});if(man.n>1)spkGroup(v,1).catch(()=>{})}})}
 const spkAll=(v,tx)=>{const m=SPKM[v];if(!m)return false;const ss=tx.match(/[^.!?]+[.!?]*\s*/g)||[tx];return ss.every(s=>!s.trim()||m.has(s.trim()))};
 
-function spkGroup(v,gi){const k=v+gi;if(!SPKG.has(k)){SPKG.set(k,fetch(new URL('speech/'+v+'-'+gi+'.mp3?v=73',location.href)).then(r=>{if(!r.ok)throw new Error('speech '+r.status);return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>spkDec().decodeAudioData(ab,res,rej))).catch(e=>{SPKG.delete(k);throw e}));if(SPKG.size>12)SPKG.delete(SPKG.keys().next().value)}return SPKG.get(k)}
+function spkGroup(v,gi){const k=v+gi;if(!SPKG.has(k)){SPKG.set(k,fetch(new URL('speech/'+v+'-'+gi+'.mp3?v=74',location.href)).then(r=>{if(!r.ok)throw new Error('speech '+r.status);return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>spkDec().decodeAudioData(ab,res,rej))).catch(e=>{SPKG.delete(k);throw e}));if(SPKG.size>12)SPKG.delete(SPKG.keys().next().value)}return SPKG.get(k)}
 async function spkClip(v,s){const man=await spkMan(v);const hit=man&&man.m.get(s);if(!hit)return null;try{const buf=await spkGroup(v,hit[0]);return{buf,off:hit[1],dur:hit[2]-hit[1]}}catch(e){return null}}
 try{if(PV.want)spkWarm(PV.voice)}catch(e){}
 async function pvSay(text,rate=.95,onb,onend){pvStop();const tok=PV.token,ctx=pvCtx();const ls=Math.max(.6,Math.min(1.8,1/(rate*RATE)));
@@ -966,8 +994,21 @@ const parts=text.match(/[^.!?]+[.!?]*\s*/g)||[text];parts.forEach((p,i)=>{const 
 /* background picker */
 {const apply=v=>{if(v&&v!=='auto')document.documentElement.setAttribute('data-bg',v);else document.documentElement.removeAttribute('data-bg');document.querySelectorAll('.bgo[data-bg]').forEach(b=>b.classList.toggle('on',b.dataset.bg===(v||'auto')))};
 let cur='auto';try{cur=localStorage.getItem('pipBg')||'auto'}catch(e){}apply(cur);
-const pop=$('#bgPop'),btn=$('#bgBtn');btn.onclick=()=>{$('#sndPop').hidden=true;pop.hidden=!pop.hidden;btn.setAttribute('aria-expanded',!pop.hidden)};
-$('#bgClose').onclick=()=>{pop.hidden=true;btn.setAttribute('aria-expanded',false)};
+{const pop=$('#setPop'),btn=$('#setBtn');
+const tab=t=>{document.querySelectorAll('.stt').forEach(b=>b.setAttribute('aria-selected',b.dataset.st===t));document.querySelectorAll('.stp').forEach(p=>p.hidden=p.dataset.st!==t);if(t==='snd'&&window.__sndSync)window.__sndSync()};
+const shut=()=>{pop.hidden=true;btn.setAttribute('aria-expanded',false)};
+window.openSettings=(t)=>{pop.hidden=false;btn.setAttribute('aria-expanded',true);tab(t||'snd')};
+btn.onclick=()=>pop.hidden?window.openSettings(document.querySelector('.stt[aria-selected=true]')?.dataset.st):shut();
+$('.sttabs').onclick=e=>{const b=e.target.closest('.stt');if(b)tab(b.dataset.st)};
+$('.sttabs').onkeydown=e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const a=[...document.querySelectorAll('.stt')],i=a.findIndex(b=>b===document.activeElement);if(i<0)return;const n=a[(i+(e.key==='ArrowRight'?1:a.length-1))%a.length];n.focus();tab(n.dataset.st)};
+$('#setX').onclick=shut;$('#setDone').onclick=shut;
+$('#setErase').onclick=()=>$('#privErase').click();
+$('#setCvi').onclick=()=>{shut();location.hash='#cvi'};$('#setA11y').onclick=()=>{shut();$('#a11yDlg').showModal()};$('#setPriv').onclick=()=>{shut();$('#privDlg').showModal()};}
+{const marks=()=>{document.querySelectorAll('.sv').forEach(b=>{const on=b.dataset.sv===PIP_SAVE;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const n=$('#saveNow');if(n)n.textContent=PIP_SAVE==='yes'?'Saving is ON: your progress is kept on this device.':PIP_SAVE==='no'?'Saving is OFF: every visit starts fresh.':'You have not chosen yet, so progress starts fresh each visit.'};
+const setSave=v=>{PIP_SAVE=v;try{localStorage.setItem('pipSave',v)}catch(e){}marks();say(v==='yes'?'Okay! I will remember your progress on this device.':'Okay! Every visit will start fresh.')};
+$('#saveOpts').onclick=e=>{const b=e.target.closest('.sv');if(b)setSave(b.dataset.sv)};marks();
+const dlg=$('#saveDlg');const ans=v=>{try{dlg.close()}catch(e){dlg.removeAttribute('open')}setSave(v)};$('#saveYes').onclick=()=>ans('yes');$('#saveNo').onclick=()=>ans('no');
+if(!PIP_SAVE)setTimeout(()=>{if(PIP_SAVE||document.querySelector('dialog[open]'))return;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}say('Would you like to save your progress?')},1500)}
 $('#budOpts').onclick=e=>{const b=e.target.closest('.bud');if(b&&window.setBuddyMode)window.setBuddyMode(b.dataset.bud)};
 $('#bgOpts').onclick=e=>{const b=e.target.closest('.bgo');if(!b)return;cur=b.dataset.bg;try{localStorage.setItem('pipBg',cur)}catch(x){}apply(cur)};}
 /* grown-up pages and the leaving-site check */
@@ -979,13 +1020,12 @@ if(u.origin===location.origin||!/^https?:$/.test(u.protocol))return;e.preventDef
 $('#leaveStay').onclick=()=>L.close();$('#leaveGo').onclick=()=>{L.close();window.open(href,'_blank','noopener,noreferrer')};
 [P,A,L].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));}
 /* close the background and sound menus when clicking or tapping anywhere outside them, or pressing Esc */
-{const pairs=[['#bgPop','#bgBtn'],['#sndPop','#sndBtn']];const shut=(pop,btn)=>{pop.hidden=true;btn.setAttribute('aria-expanded',false)};
+{const pairs=[['#setPop','#setBtn']];const shut=(pop,btn)=>{pop.hidden=true;btn.setAttribute('aria-expanded',false)};
 document.addEventListener('pointerdown',e=>{pairs.forEach(([p,b])=>{const pop=$(p),btn=$(b);if(pop&&!pop.hidden&&!pop.contains(e.target)&&!btn.contains(e.target))shut(pop,btn)})},true);
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;pairs.forEach(([p,b])=>{const pop=$(p),btn=$(b);if(pop&&!pop.hidden){shut(pop,btn);btn.focus()}})});}
 /* sound and voice popover */
-{const pop=$('#sndPop'),btn=$('#sndBtn');const sync=()=>{document.querySelectorAll('#rateP .pk').forEach(b=>b.classList.toggle('on',+b.dataset.r===RATE));$('#sfxT').checked=SFX};
-btn.onclick=()=>{$('#bgPop').hidden=true;pop.hidden=!pop.hidden;btn.setAttribute('aria-expanded',!pop.hidden);sync();loadVoices();pvUI()};
-$('#sndClose').onclick=()=>{pop.hidden=true;btn.setAttribute('aria-expanded',false)};
+{const sync=()=>{document.querySelectorAll('#rateP .pk').forEach(b=>b.classList.toggle('on',+b.dataset.r===RATE));$('#sfxT').checked=SFX};
+window.__sndSync=()=>{sync();loadVoices();pvUI()};
 $('#rateP').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;RATE=+b.dataset.r;try{localStorage.setItem('pipRate',RATE)}catch(x){}sync();say('This is how fast I will talk.')};
 $('#pvVoice').innerHTML=PVOICES.map(([v,l])=>`<option value="${v}"${v===PV.voice?' selected':''}>${l}</option>`).join('');
 $('#pvVoice').onchange=e=>{pvSetVoice(e.target.value);say("Hi! I'm Pip. Do you like this voice?")};
