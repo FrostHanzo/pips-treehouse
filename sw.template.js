@@ -49,19 +49,20 @@ self.addEventListener('fetch',e=>{
   }
 });
 let downloading=null;
-async function status(){
+async function status(skip=[]){
   const c=await caches.open(ASSET_CACHE),have=new Set();
   for(const req of await c.keys()){const p=rel(req.url);if(p)have.add(p)}
-  const all=Object.keys(ASSETS);return{version:VERSION,total:all.length,done:all.filter(p=>have.has(p)).length};
+  const all=Object.keys(ASSETS).filter(p=>!skip.some(x=>p.startsWith(x)));return{version:VERSION,total:all.length,done:all.filter(p=>have.has(p)).length};
 }
 async function tell(msg){for(const cl of await self.clients.matchAll({includeUncontrolled:true}))cl.postMessage(msg)}
 self.addEventListener('message',e=>{
   const d=e.data||{};
   if(d.type==='skipWaiting')self.skipWaiting();
-  if(d.type==='status')e.waitUntil(status().then(s=>e.source&&e.source.postMessage({type:'status',...s})));
+  const skip=Array.isArray(d.skip)?d.skip.filter(x=>typeof x==='string'):[];
+  if(d.type==='status')e.waitUntil(status(skip).then(s=>e.source&&e.source.postMessage({type:'status',...s})));
   if(d.type==='download'){
     if(!downloading)downloading=(async()=>{
-      const c=await caches.open(ASSET_CACHE),all=Object.keys(ASSETS);let done=0,failed=0;
+      const c=await caches.open(ASSET_CACHE),all=Object.keys(ASSETS).filter(p=>!skip.some(x=>p.startsWith(x)));let done=0,failed=0;
       for(const p of all){
         const m=await c.match(p);
         if(!(m&&m.headers.get('x-pip-hash')===ASSETS[p])){
@@ -69,7 +70,7 @@ self.addEventListener('message',e=>{
         }
         done++;await tell({type:'progress',done,total:all.length});
       }
-      await tell({type:'downloaded',failed,...await status()});
+      await tell({type:'downloaded',failed,...await status(skip)});
     })().finally(()=>{downloading=null});
     e.waitUntil(downloading);
   }

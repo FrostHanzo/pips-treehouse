@@ -907,20 +907,26 @@ const LNAME={A:'Ay',B:'Bee',C:'See',D:'Dee',E:'Ee',F:'Ef',G:'Jee',H:'Aitch',I:'E
 const lname=c=>String(c).toUpperCase(); /* the voice reads a bare capital letter by its name (A = ay); spelled-out names like Ay were misread */
 const tidy=t=>String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B50}\u{2B06}\u{2194}-\u{21FF}]/gu,'').replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/−/g,' minus ').replace(/\s=\s/g,' equals ').replace(/\s+/g,' ').trim();
 /* ---------- Pip's own voice: the free Kokoro voice (Apache-2.0), run in a background worker so the page stays smooth ---------- */
+/* iPhone/iPad (and low-memory devices) can't run the big live voice engine: it stalls at 99% or the page is closed for using too much memory.
+   There Pip uses her recordings only, and the device's voice for anything not recorded. */
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const PV_LITE=IOS||(navigator.deviceMemory&&navigator.deviceMemory<4);
+/* iOS: play through the silent switch, and unlock sound on the first tap */
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 const PV={want:true,state:'off',cfg:{audio:{sample_rate:24000}},ctx:null,src:null,cache:new Map(),prog:0,token:0,loading:null,worker:null,voice:'af_heart'};
 const PVOICES=[['af_heart','Heart (warm)'],['af_bella','Bella (bright)'],['bf_emma','Emma (British)'],['am_michael','Michael (a man\'s voice)']];
 try{PV.want=true;localStorage.removeItem('pipNeural');const v=localStorage.getItem('pipKVoice');if(PVOICES.some(x=>x[0]===v))PV.voice=v}catch(e){}
 try{caches.delete('pip-voice-v1')}catch(e){} /* frees the space the old Kristin voice used */
 const VBASE=new URL('kokoro/',location.href).href;
-function pvUI(){const b=$('#pvBadge');if(b){b.hidden=!(PV.want&&PV.state==='loading');b.querySelector('b').textContent=PV.prog+'%';b.querySelector('i').style.width=PV.prog+'%'}
-const s=$('#pvStatus');if(s)s.textContent=!PV.want?"Off: Pip uses your device's voice instead.":PV.state==='ready'?"★ On: Pip is using her own voice.":PV.state==='loading'?`Getting Pip's voice ready… ${PV.prog}%`:PV.state==='failed'?"Pip's own voice couldn't start on this device, so she's using your device's voice.":"Pip's own voice is about to start loading."}
+function pvUI(){const b=$('#pvBadge');if(b){b.hidden=PV_LITE||!(PV.want&&PV.state==='loading');b.querySelector('b').textContent=PV.prog+'%';b.querySelector('i').style.width=PV.prog+'%'}
+const s=$('#pvStatus');if(s)s.textContent=PV_LITE?"★ On: Pip uses her recorded voice. On this device, anything she hasn't recorded yet is read by the device's own voice.":!PV.want?"Off: Pip uses your device's voice instead.":PV.state==='ready'?"★ On: Pip is using her own voice.":PV.state==='loading'?`Getting Pip's voice ready… ${PV.prog}%`:PV.state==='failed'?"Pip's own voice couldn't start on this device, so she's using your device's voice.":"Pip's own voice is about to start loading."}
 function pvWorker(){return new Promise((res,rej)=>{let w;try{w=new Worker(VBASE+'pv-worker.js?v=49',{type:'module'})}catch(e){rej(e);return}
 let ready=false;PV.wq=new Map();PV.wid=0;const fail=err=>{try{w.terminate()}catch(e){}PV.wq.forEach(p=>p[1](err));PV.wq.clear();if(!ready)rej(err);else{PV.worker=null;PV.state='failed';PV.err=String(err.message||err);pvUI()}};
 w.onmessage=e=>{const m=e.data;if(m.type==='prog'){PV.prog=m.p;pvUI()}else if(m.type==='ready'){ready=true;PV.cfg=m.cfg;res(w)}else if(m.type==='failed')fail(new Error(m.err));else if(m.type==='audio'){const p=PV.wq.get(m.id);if(p){PV.wq.delete(m.id);m.err?p[1](new Error(m.err)):p[0](m.a)}}};
 w.onerror=e=>{if(e&&e.preventDefault)e.preventDefault();fail(new Error('voice worker: '+(e&&e.message||'could not start')))};
 w.postMessage({type:'init',voice:PV.voice})})}
-function pvInit(){if(PV.loading)return PV.loading;PV.state='loading';PV.prog=0;pvUI();
-PV.loading=(async()=>{try{PV.worker=await pvWorker();PV.state='ready';PV.prog=100}catch(e){PV.state='failed';PV.err=String(e&&e.message||e);console.warn("Pip's voice:",e)}pvUI()})();return PV.loading}
+function pvInit(){if(PV_LITE){PV.state='failed';PV.err='lite';return Promise.resolve()}if(PV.loading)return PV.loading;PV.state='loading';PV.prog=0;pvUI();
+PV.loading=(async()=>{try{let lastP=-1,lastT=Date.now();PV.worker=await Promise.race([pvWorker(),new Promise((_,rej)=>{const iv=setInterval(()=>{if(PV.state!=='loading'){clearInterval(iv);return}if(PV.prog!==lastP){lastP=PV.prog;lastT=Date.now()}else if(Date.now()-lastT>40000){clearInterval(iv);try{PV.worker&&PV.worker.terminate()}catch(e){}rej(new Error('voice engine stopped at '+PV.prog+'%'))}},2000)})]);PV.state='ready';PV.prog=100}catch(e){PV.state='failed';PV.err=String(e&&e.message||e);console.warn("Pip's voice:",e)}pvUI()})();return PV.loading}
 function pvSetVoice(v){if(v!==PV.voice)pipCount('setting/voice-'+v,'Setting: voice '+v,true);PV.voice=v;spkWarm(v);try{localStorage.setItem('pipKVoice',v)}catch(e){}PV.cache.clear();SONGCLIPS.clear();if(PV.worker)PV.worker.postMessage({type:'voice',voice:v})}
 /* everything Pip says live is also kept on this device (IndexedDB), so a sentence is only ever made once */
 const PVDB=(()=>{let p=null;const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open('pipVoice',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
@@ -951,7 +957,7 @@ const d0=a.length/sr;const ls=Math.max(.7,Math.min(1.3,target/d0));if(Math.abs(l
 const songGroups=(song,beat)=>{const ev=[];song.lines.forEach((l,i)=>l.trim().split(/\s+/).forEach(t=>{const [syl,,b]=t.split('_');ev.push({i,syl,b:b?+b:1})}));
 const g=[];ev.forEach((e,k)=>{const p=ev[k-1];if(!(p&&p.i===e.i&&p.syl.endsWith('-')))g.push({word:'',beats:0});const x=g[g.length-1];x.word+=e.syl.replace(/-$/,'');x.beats+=e.b});
 return g.map(x=>({w:x.word.replace(/[^A-Za-z0-9' ]/g,'').trim(),target:x.beats*beat*.9}))};
-function pvCtx(){PV.ctx=PV.ctx||new (window.AudioContext||window.webkitAudioContext)();if(PV.ctx.state==='suspended')PV.ctx.resume();return PV.ctx}
+function pvCtx(){PV.ctx=PV.ctx||new (window.AudioContext||window.webkitAudioContext)();if(PV.ctx.state!=='running')try{PV.ctx.resume()}catch(e){}return PV.ctx}
 function pvStop(){PV.token++;try{PV.src&&PV.src.stop()}catch(e){}PV.src=null;try{PV.worker&&PV.worker.postMessage({type:'cancel',gen:PV.token})}catch(e){}}
 function owlTalk(on,ms){clearTimeout(owlTalk.t);document.body.classList.toggle('talking',!!on);if(on)owlTalk.t=setTimeout(()=>document.body.classList.remove('talking'),ms||6000)}
 function hush(){owlTalk(false);try{SAYTOK++}catch(e){}pvStop();try{speechSynthesis.cancel()}catch(e){}}
@@ -963,7 +969,7 @@ function spkMan(v){if(!SPK[v])SPK[v]=fetch(new URL('speech/'+v+'.json?v=76',loca
 function spkWarm(v){spkMan(v).then(man=>{if(man){spkGroup(v,0).catch(()=>{});if(man.n>1)spkGroup(v,1).catch(()=>{})}})}
 const spkAll=(v,tx)=>{const m=SPKM[v];if(!m)return false;const ss=tx.match(/[^.!?]+[.!?]*\s*/g)||[tx];return ss.every(s=>!s.trim()||m.has(s.trim()))};
 
-function spkGroup(v,gi){const k=v+gi;if(!SPKG.has(k)){SPKG.set(k,fetch(new URL('speech/'+v+'-'+gi+'.mp3?v=76',location.href)).then(r=>{if(!r.ok)throw new Error('speech '+r.status);return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>spkDec().decodeAudioData(ab,res,rej))).catch(e=>{SPKG.delete(k);throw e}));if(SPKG.size>12)SPKG.delete(SPKG.keys().next().value)}return SPKG.get(k)}
+function spkGroup(v,gi){const k=v+gi;if(!SPKG.has(k)){SPKG.set(k,fetch(new URL('speech/'+v+'-'+gi+'.mp3?v=76',location.href)).then(r=>{if(!r.ok)throw new Error('speech '+r.status);return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>spkDec().decodeAudioData(ab,res,rej))).catch(e=>{SPKG.delete(k);throw e}));if(SPKG.size>(PV_LITE?4:12))SPKG.delete(SPKG.keys().next().value)}return SPKG.get(k)}
 async function spkClip(v,s){const man=await spkMan(v);const hit=man&&man.m.get(s);if(!hit)return null;try{const buf=await spkGroup(v,hit[0]);return{buf,off:hit[1],dur:hit[2]-hit[1]}}catch(e){return null}}
 try{if(PV.want)spkWarm(PV.voice)}catch(e){}
 async function pvSay(text,rate=.95,onb,onend){pvStop();const tok=PV.token,ctx=pvCtx();const ls=Math.max(.6,Math.min(1.8,1/(rate*RATE)));
@@ -977,7 +983,10 @@ if(onb){const words=[],re=/\S+/g;let m;while(m=re.exec(s))words.push([m.index,m[
 words.forEach(([ix,len])=>{const at=acc/tot*plen;acc+=len+2;setTimeout(()=>{if(tok===PV.token)onb({charIndex:b0+ix})},at*1000)})}
 await new Promise(r=>{src.onended=r;if(dur!=null)src.start(0,off,dur);else src.start()});base+=s.length;if(tok!==PV.token)return}
 if(onend&&tok===PV.token)onend()}
-const pvKick=()=>{if(PV.want&&PV.state==='off')pvInit()};setTimeout(pvKick,600);addEventListener('pointerdown',pvKick,{once:false,passive:true});addEventListener('keydown',pvKick,{passive:true});
+const pvKick=()=>{if(!PV_LITE&&PV.want&&PV.state==='off')pvInit()};
+{const unlock=()=>{try{const c=pvCtx();const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);if(c.state==='running'){removeEventListener('touchend',unlock,true);removeEventListener('pointerup',unlock,true);removeEventListener('keydown',unlock,true)}}catch(e){}};
+addEventListener('touchend',unlock,true);addEventListener('pointerup',unlock,true);addEventListener('keydown',unlock,true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&PV.ctx&&PV.ctx.state!=='running')try{PV.ctx.resume()}catch(e){}})}setTimeout(pvKick,600);addEventListener('pointerdown',pvKick,{once:false,passive:true});addEventListener('keydown',pvKick,{passive:true});
 
 /* Pip never makes a child wait: recorded or already-made sentences play in Pip's voice at once; a brand-new sentence is said right away
    in the device's voice while Pip records it in the background, so next time it is in her own voice. */
@@ -2344,13 +2353,18 @@ let last=sect();addEventListener('hashchange',()=>{const n=sect();if(n!==last){l
   addEventListener('appinstalled',()=>{inst.hidden=true;deferred=null;download();pipCount('install','Web app installed',true)});
   inst.onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;inst.hidden=true};
   let reg=null,reloading=false;const hadCtl=!!navigator.serviceWorker.controller;
-  function send(m){const sw=navigator.serviceWorker.controller||(reg&&reg.active);if(sw)sw.postMessage(m)}
-  function download(){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});offBtn.disabled=true;stat.textContent='Getting ready… 0%';send({type:'download'})}
+  /* iPhone/iPad don't use the big live voice engine (see PV_LITE), so they skip its 135 MB of files */
+  const SKIP=(ios||(navigator.deviceMemory&&navigator.deviceMemory<4))?['kokoro/']:[];
+  function send(m){const sw=navigator.serviceWorker.controller||(reg&&reg.active);if(sw)sw.postMessage({...m,skip:SKIP})}
+  let dlWatch=0,dlLast=0;
+  function download(){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});offBtn.disabled=true;stat.textContent='Getting ready… 0%';send({type:'download'});
+    /* iOS can pause the background download; if nothing moves for 20 s, ask again (files already saved are skipped) */
+    dlLast=Date.now();clearInterval(dlWatch);dlWatch=setInterval(()=>{if(Date.now()-dlLast>20000){dlLast=Date.now();send({type:'download'})}},5000)}
   offBtn.onclick=download;
   navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};
     if(d.type==='status'){if(d.done>=d.total){stat.textContent='Ready to use offline ✓';offBtn.hidden=true}else if(standalone)download()}
-    if(d.type==='progress'){stat.textContent='Getting ready… '+Math.round(d.done/d.total*100)+'%'}
-    if(d.type==='downloaded'){offBtn.disabled=false;if(d.done>=d.total){stat.textContent='Ready to use offline ✓';offBtn.hidden=true}else{stat.textContent='Some files did not download. Check the internet and try again.'}}
+    if(d.type==='progress'){dlLast=Date.now();stat.textContent='Getting ready… '+Math.min(99,Math.floor(d.done/d.total*100))+'%'}
+    if(d.type==='downloaded'){clearInterval(dlWatch);offBtn.disabled=false;if(d.done>=d.total){stat.textContent='Ready to use offline ✓';offBtn.hidden=true}else{stat.textContent='Some files did not download. Check the internet and try again.'}}
   });
   function showUpdate(w){bar.hidden=false;$('#updBtn').onclick=()=>{$('#updBtn').disabled=true;w.postMessage({type:'skipWaiting'})}}
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading||!hadCtl)return;reloading=true;location.reload()});
