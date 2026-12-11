@@ -62,7 +62,7 @@ main{padding:14px;display:grid;gap:12px;max-width:1100px;margin:0 auto}
 <button data-p="today" aria-pressed="true">Today</button><button data-p="7" aria-pressed="false">7 days</button><button data-p="30" aria-pressed="false">30 days</button>
 </div>
 <button class="icon" id="reload" title="Refresh now" aria-label="Refresh now">⟳</button>
-<button class="icon" id="gear" title="Key settings" aria-label="Key settings">⚙</button>
+<button class="icon" id="gear" title="Key and sharing" aria-label="Key and sharing">⚙</button>
 </header>
 
 <section id="setup" hidden>
@@ -81,6 +81,20 @@ main{padding:14px;display:grid;gap:12px;max-width:1100px;margin:0 auto}
 <div id="kErr" class="err" hidden style="margin-top:10px"></div>
 <button class="btn" id="kSave">Show my counts</button>
 <button class="ghost" id="kForget" style="margin-left:6px" hidden>Forget the key</button>
+<div id="share" hidden style="border-top:1px solid var(--line);margin-top:18px;padding-top:14px">
+<h2 style="font-size:19px">Share with someone</h2>
+<p class="hint">Give each person their own key, so you can stop one person's access without affecting anyone else.</p>
+<ol>
+<li>In GoatCounter, click your email, then <b>API</b>. Add a new key named after the person (for example "Ms. Lee") with only <b>Read statistics</b> ticked.</li>
+<li>Copy that key, paste it here and click <b>Make link</b>.</li>
+<li>Send the link to that person only. Opening it shows them the counts; nothing else on Pip's Treehouse changes.</li>
+</ol>
+<label for="sKey">Their key</label>
+<input id="sKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste their key here">
+<button class="btn" id="sMake">Make link</button>
+<div id="sOut" hidden style="margin-top:12px"><input id="sLink" readonly style="font-size:13px"><button class="ghost" id="sCopy" style="margin-top:8px">Copy link</button> <span class="hint" id="sMsg"></span></div>
+<p class="hint" style="margin-top:12px">To stop someone's access, go to GoatCounter → your email → API and click <b>delete</b> next to their key. Their screen stops updating right away. Anyone who has a link can see the counts, so send each link only to the person it's for.</p>
+</div>
 </section>
 
 <main id="dash" hidden>
@@ -104,6 +118,7 @@ main{padding:14px;display:grid;gap:12px;max-width:1100px;margin:0 auto}
 <script>
 const $=s=>document.querySelector(s);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+{const m=new URLSearchParams(location.hash.slice(1));if(m.get('k')){store.set('pcKey',m.get('k'));store.set('pcGuest','1');if(m.get('c'))store.set('pcCode',m.get('c'));history.replaceState(null,'',location.pathname)}}
 let code=store.get('pcCode')||'greninja',key=store.get('pcKey')||'',per=store.get('pcPer')||'today',timer=0,busy=false;
 
 const SECTION={'':'Home',home:'Home',ela:'Reading & writing',math:'Math',owl:'My owl & treehouse',calendar:'Calendar',cvi:'CVI',puzzles:'Puzzles',songs:'Songs',videos:'Videos'};
@@ -177,15 +192,18 @@ async function load(){if(busy||!key)return;busy=true;$('#status').textContent='U
     if(e.auth){showSetup(e.message)}else{$('#err').textContent=e.message;$('#err').hidden=false;$('#status').textContent=''}
   }finally{busy=false}}
 
-function showSetup(msg){$('#dash').hidden=true;$('#setup').hidden=false;$('#kCode').value=code;$('#kForget').hidden=!key;
+function showSetup(msg){$('#dash').hidden=true;$('#setup').hidden=false;$('#kCode').value=code;$('#kForget').hidden=!key;$('#share').hidden=!key||store.get('pcGuest')==='1';
   $('#kErr').textContent=msg||'';$('#kErr').hidden=!msg;$('#kKey').focus()}
 function showDash(){$('#setup').hidden=true;$('#dash').hidden=false;load()}
 $('#kSave').onclick=()=>{const k=$('#kKey').value.trim(),c=$('#kCode').value.trim().toLowerCase().replace(/\.goatcounter\.com.*$/,'').replace(/^https?:\/\//,'');
   if(!/^[a-z0-9-]{2,50}$/.test(c)){$('#kErr').textContent='The site code should look like greninja.';$('#kErr').hidden=false;return}
   if(!k&&!key){$('#kErr').textContent='Paste your API key first.';$('#kErr').hidden=false;return}
-  code=c;store.set('pcCode',c);if(k){key=k;store.set('pcKey',k)}$('#kKey').value='';showDash()};
+  code=c;store.set('pcCode',c);if(k){key=k;store.set('pcKey',k);store.del('pcGuest')}$('#kKey').value='';showDash()};
 $('#kKey').addEventListener('keydown',e=>{if(e.key==='Enter')$('#kSave').click()});
 $('#kForget').onclick=()=>{key='';store.del('pcKey');$('#kForget').hidden=true;$('#kErr').hidden=true;$('#kKey').value=''};
+$('#sMake').onclick=()=>{const k=$('#sKey').value.trim();if(!/^[A-Za-z0-9_-]{8,200}$/.test(k)){$('#sMsg').textContent='That does not look like a GoatCounter key.';$('#sOut').hidden=false;$('#sLink').value='';return}
+  $('#sLink').value=location.origin+location.pathname+'#c='+encodeURIComponent(code)+'&k='+encodeURIComponent(k);$('#sKey').value='';$('#sMsg').textContent='';$('#sOut').hidden=false;$('#sLink').select()};
+$('#sCopy').onclick=async()=>{const v=$('#sLink').value;if(!v)return;try{await navigator.clipboard.writeText(v);$('#sMsg').textContent='Copied!'}catch(e){$('#sLink').select();$('#sMsg').textContent='Press Ctrl+C to copy.'}};
 $('#gear').onclick=()=>$('#setup').hidden?showSetup():(key&&showDash());
 $('#reload').onclick=()=>load();
 document.querySelectorAll('.per button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.p===per);b.onclick=()=>{per=b.dataset.p;store.set('pcPer',per);
