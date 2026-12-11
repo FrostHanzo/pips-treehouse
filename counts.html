@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pip counts</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f3b2d">
+<link rel="manifest" href="counts.webmanifest">
+<link rel="icon" href="icons/favicon-32.png">
+<style>
+:root{--bg:#f4f1e8;--card:#fff;--ink:#1f2a24;--soft:#5d6b62;--line:#e2ddcd;--g:#2f9e44;--g2:#d9f2de;--b:#1c7ed6;--o:#e8590c;--p:#9c36b5}
+@media(prefers-color-scheme:dark){:root{--bg:#141a16;--card:#1e2620;--ink:#eef3ef;--soft:#a7b5ab;--line:#2f3a32;--g2:#21402a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,-apple-system,sans-serif}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:#1f3b2d;color:#fff}
+header img{width:34px;height:34px}
+header h1{font-size:19px;margin:0;flex:1;white-space:nowrap}
+.per{display:flex;gap:4px;background:rgba(255,255,255,.12);border-radius:99px;padding:3px}
+.per button{border:0;background:none;color:#fff;font:600 14px inherit;font-family:inherit;padding:6px 11px;border-radius:99px;cursor:pointer}
+.per button[aria-pressed=true]{background:#fff;color:#1f3b2d}
+.icon{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:99px;width:34px;height:34px;font-size:16px;cursor:pointer}
+main{padding:14px;display:grid;gap:12px;max-width:1100px;margin:0 auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.tile .n{font-size:34px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile .l{color:var(--soft);font-size:14px}
+.tile .s{color:var(--soft);font-size:12.5px;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0}
+.card h2{font-size:15px;margin:0 0 8px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:15px}
+.row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;padding:3px 6px;border-radius:6px}
+.row .nm i{position:absolute;inset:0;border-radius:6px;background:var(--g2);z-index:0}
+.row .nm span{position:relative}
+.row b{font-variant-numeric:tabular-nums}
+.empty{color:var(--soft);font-size:14px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:120px;padding-top:6px}
+.chart div{flex:1;background:var(--g);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.chart div:hover{background:var(--b)}
+.axis{display:flex;justify-content:space-between;color:var(--soft);font-size:12px;margin-top:4px}
+.tip{position:fixed;pointer-events:none;background:#111;color:#fff;font-size:13px;padding:4px 8px;border-radius:6px;display:none;z-index:9}
+.status{font-size:13px;color:var(--soft);text-align:center}
+.err{background:#fff0f0;color:#9b1c1c;border:1px solid #f3b4b4;border-radius:12px;padding:10px 12px}
+#setup{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:560px;margin:20px auto}
+#setup h2{margin:0 0 6px}
+#setup ol{padding-left:20px;margin:8px 0 14px}
+#setup label{display:block;font-weight:700;margin:10px 0 4px}
+#setup input{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.btn{border:0;background:var(--g);color:#fff;font:700 16px inherit;font-family:inherit;padding:10px 18px;border-radius:99px;cursor:pointer;margin-top:14px}
+.ghost{border:2px solid var(--line);background:none;color:var(--ink);font:600 14px inherit;font-family:inherit;padding:7px 14px;border-radius:99px;cursor:pointer}
+.hint{color:var(--soft);font-size:13.5px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<img src="icons/icon-192.png" alt="">
+<h1>Pip's Treehouse counts</h1>
+<div class="per" role="group" aria-label="Time period">
+<button data-p="today" aria-pressed="true">Today</button><button data-p="7" aria-pressed="false">7 days</button><button data-p="30" aria-pressed="false">30 days</button>
+</div>
+<button class="icon" id="reload" title="Refresh now" aria-label="Refresh now">⟳</button>
+<button class="icon" id="gear" title="Key settings" aria-label="Key settings">⚙</button>
+</header>
+
+<section id="setup" hidden>
+<h2>Connect to GoatCounter</h2>
+<p class="hint">This screen reads your counts from GoatCounter with an API key. The key is kept only in this browser on this computer.</p>
+<ol>
+<li>Open <b>greninja.goatcounter.com</b> and sign in.</li>
+<li>Click your email at the top, then <b>API</b>.</li>
+<li>Make a new key and tick <b>Read statistics</b> (nothing else is needed), then save.</li>
+<li>Copy the key and paste it below.</li>
+</ol>
+<label for="kCode">Site code</label>
+<input id="kCode" value="greninja" autocomplete="off" spellcheck="false">
+<label for="kKey">API key</label>
+<input id="kKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the key here">
+<div id="kErr" class="err" hidden style="margin-top:10px"></div>
+<button class="btn" id="kSave">Show my counts</button>
+<button class="ghost" id="kForget" style="margin-left:6px" hidden>Forget the key</button>
+</section>
+
+<main id="dash" hidden>
+<div id="err" class="err" hidden></div>
+<div class="tiles">
+<div class="tile"><div class="n" id="tVis">–</div><div class="l">Visits</div><div class="s" id="tVisS"></div></div>
+<div class="tile"><div class="n" id="tInst">–</div><div class="l">Web app installs</div></div>
+<div class="tile"><div class="n" id="tApp">–</div><div class="l">Opened from the app</div><div class="s" id="tAppS"></div></div>
+<div class="tile"><div class="n" id="tPlay">–</div><div class="l">Games played</div></div>
+</div>
+<div class="card"><h2 id="chartT">Visits by day</h2><div class="chart" id="chart"></div><div class="axis"><span id="ax0"></span><span id="ax1"></span></div></div>
+<div class="grid">
+<div class="card"><h2>Top games</h2><div class="rows" id="games"></div></div>
+<div class="card"><h2>Sections visited</h2><div class="rows" id="pages"></div></div>
+<div class="card"><h2>Settings picked</h2><div class="rows" id="sets"></div></div>
+</div>
+<div class="status" id="status"></div>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let code=store.get('pcCode')||'greninja',key=store.get('pcKey')||'',per=store.get('pcPer')||'today',timer=0,busy=false;
+
+const SECTION={'':'Home',home:'Home',ela:'Reading & writing',math:'Math',owl:'My owl & treehouse',calendar:'Calendar',cvi:'CVI',puzzles:'Puzzles',songs:'Songs',videos:'Videos'};
+const SETNAME=p=>{const s=p.slice(8);
+  const m={'save-yes':'Saving turned on','save-no':'Saving turned off','buddy-follow':'Owl buddy: follows pointer','buddy-stay':'Owl buddy: stays in corner','cvi-colors':'CVI colors changed','cal-cvi-on':'Calendar CVI look on','cal-cvi-off':'Calendar CVI look off'};
+  if(m[s])return m[s];
+  if(s.startsWith('voice-')){const v=s.slice(6);return 'Voice: '+({af_heart:'Heart',af_bella:'Bella',bf_emma:'Emma',am_michael:'Michael'}[v]||v)}
+  if(s.startsWith('bg-'))return 'Background: '+s.slice(3);
+  return s};
+
+function range(){const now=new Date();let st;
+  if(per==='today'){st=new Date(now);st.setHours(0,0,0,0)}else{st=new Date(now);st.setHours(0,0,0,0);st.setDate(st.getDate()-(+per-1))}
+  const end=new Date(now);end.setMinutes(0,0,0);end.setHours(end.getHours()+1);
+  const iso=d=>{const x=new Date(d);x.setMinutes(0,0,0);return x.toISOString().replace(/\.\d{3}Z$/,'Z')};
+  return{start:iso(st),end:iso(end),days:per==='today'?1:+per,st}}
+
+async function api(path,params){
+  const u=new URL('https://'+code+'.goatcounter.com/api/v0/'+path);
+  for(const[k,v]of Object.entries(params||{})){if(Array.isArray(v))v.forEach(x=>u.searchParams.append(k,x));else u.searchParams.set(k,v)}
+  let r;try{r=await fetch(u,{headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},cache:'no-store'})}
+  catch(e){throw new Error('Could not reach GoatCounter. Check the internet connection, or an ad blocker may be blocking goatcounter.com.')}
+  if(r.status===401)throw Object.assign(new Error('GoatCounter did not accept this key. Paste the key again.'),{auth:true});
+  if(r.status===403)throw Object.assign(new Error('This key needs the "Read statistics" permission. Make a new key with it ticked.'),{auth:true});
+  if(r.status===429){await new Promise(z=>setTimeout(z,1200));return api(path,params)}
+  if(!r.ok)throw new Error('GoatCounter answered with an error ('+r.status+'). It will try again in a minute.');
+  return r.json()}
+
+async function allHits(R){let out=[],ex=[];
+  for(let i=0;i<6;i++){const j=await api('stats/hits',{start:R.start,end:R.end,limit:100,group:'day',exclude_paths:ex});
+    (j.hits||[]).forEach(h=>{out.push(h);ex.push(String(h.path_id))});if(!j.more)break}
+  return out}
+
+const fmt=n=>Number(n||0).toLocaleString();
+function rows(el,list,empty){el.textContent='';if(!list.length){const p=document.createElement('div');p.className='empty';p.textContent=empty;el.append(p);return}
+  const max=Math.max(...list.map(x=>x[1]),1);
+  list.forEach(([name,n])=>{const r=document.createElement('div');r.className='row';const nm=document.createElement('div');nm.className='nm';
+    const bar=document.createElement('i');bar.style.width=(n/max*100)+'%';const t=document.createElement('span');t.textContent=name;nm.append(bar,t);
+    const b=document.createElement('b');b.textContent=fmt(n);r.append(nm,b);el.append(r)})}
+
+function chart(stats,R){const el=$('#chart');el.textContent='';
+  let pts;
+  if(R.days===1){const hrs=new Array(24).fill(0);const td=(stats||[]).slice(-1)[0];((td&&td.hourly)||[]).forEach((v,i)=>{hrs[i]=v});
+    // GoatCounter days/hours are in UTC unless the site's time zone is set; shown as given
+    pts=hrs.map((v,i)=>[(i%12||12)+(i<12?' am':' pm'),v]);$('#chartT').textContent='Visits by hour today';$('#ax0').textContent='12 am';$('#ax1').textContent='11 pm'}
+  else{pts=(stats||[]).map(s=>[new Date(s.day+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',weekday:'short'}),s.daily]);
+    $('#chartT').textContent='Visits by day';$('#ax0').textContent=pts[0]?pts[0][0]:'';$('#ax1').textContent=pts.length?pts[pts.length-1][0]:''}
+  const max=Math.max(...pts.map(p=>p[1]),1);
+  pts.forEach(([lab,v])=>{const d=document.createElement('div');d.style.height=(v/max*100)+'%';d.dataset.t=lab+': '+fmt(v)+(v===1?' visit':' visits');el.append(d)})}
+const tip=$('#tip');
+$('#chart').addEventListener('pointermove',e=>{const d=e.target.closest('#chart div');if(!d){tip.style.display='none';return}tip.textContent=d.dataset.t;tip.style.display='block';
+  const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-6,Math.max(6,e.clientX-w/2))+'px';tip.style.top=(e.clientY-36)+'px'});
+$('#chart').addEventListener('pointerleave',()=>tip.style.display='none');
+
+async function load(){if(busy||!key)return;busy=true;$('#status').textContent='Updating…';const R=range();
+  try{
+    const tot=await api('stats/total',{start:R.start,end:R.end});
+    const hits=await allHits(R);
+    const ev=hits.filter(h=>h.event),pg=hits.filter(h=>!h.event);
+    const c=p=>{const h=ev.find(x=>x.path===p);return h?h.count:0};
+    $('#tVis').textContent=fmt(tot.total);$('#tVisS').textContent=per==='today'?'since midnight':'in the last '+R.days+' days';
+    $('#tInst').textContent=fmt(c('install'));
+    const a=c('open/app'),b=c('open/browser');$('#tApp').textContent=fmt(a);$('#tAppS').textContent=fmt(b)+' from a browser';
+    const games=ev.filter(h=>h.path.startsWith('play/')).map(h=>[(h.title||h.path).replace(/^Played:\s*/,''),h.count]).sort((x,y)=>y[1]-x[1]);
+    $('#tPlay').textContent=fmt(games.reduce((s,g)=>s+g[1],0));
+    rows($('#games'),games.slice(0,10),'No games opened yet in this period.');
+    rows($('#pages'),pg.map(h=>{const k=h.path.replace(/^\//,'');return[SECTION[k]||k,h.count]}).sort((x,y)=>y[1]-x[1]).slice(0,10),'No visits yet in this period.');
+    rows($('#sets'),ev.filter(h=>h.path.startsWith('setting/')).map(h=>[SETNAME(h.path),h.count]).sort((x,y)=>y[1]-x[1]).slice(0,10),'No settings changed yet in this period.');
+    chart(tot.stats,R);
+    $('#err').hidden=true;$('#status').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · updates every minute · counts from GoatCounter ('+code+')';
+  }catch(e){
+    if(e.auth){showSetup(e.message)}else{$('#err').textContent=e.message;$('#err').hidden=false;$('#status').textContent=''}
+  }finally{busy=false}}
+
+function showSetup(msg){$('#dash').hidden=true;$('#setup').hidden=false;$('#kCode').value=code;$('#kForget').hidden=!key;
+  $('#kErr').textContent=msg||'';$('#kErr').hidden=!msg;$('#kKey').focus()}
+function showDash(){$('#setup').hidden=true;$('#dash').hidden=false;load()}
+$('#kSave').onclick=()=>{const k=$('#kKey').value.trim(),c=$('#kCode').value.trim().toLowerCase().replace(/\.goatcounter\.com.*$/,'').replace(/^https?:\/\//,'');
+  if(!/^[a-z0-9-]{2,50}$/.test(c)){$('#kErr').textContent='The site code should look like greninja.';$('#kErr').hidden=false;return}
+  if(!k&&!key){$('#kErr').textContent='Paste your API key first.';$('#kErr').hidden=false;return}
+  code=c;store.set('pcCode',c);if(k){key=k;store.set('pcKey',k)}$('#kKey').value='';showDash()};
+$('#kKey').addEventListener('keydown',e=>{if(e.key==='Enter')$('#kSave').click()});
+$('#kForget').onclick=()=>{key='';store.del('pcKey');$('#kForget').hidden=true;$('#kErr').hidden=true;$('#kKey').value=''};
+$('#gear').onclick=()=>$('#setup').hidden?showSetup():(key&&showDash());
+$('#reload').onclick=()=>load();
+document.querySelectorAll('.per button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.p===per);b.onclick=()=>{per=b.dataset.p;store.set('pcPer',per);
+  document.querySelectorAll('.per button').forEach(x=>x.setAttribute('aria-pressed',x===b));load()}});
+timer=setInterval(()=>{if(!document.hidden)load()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+key?showDash():showSetup();
+</script>
+</body>
+</html>

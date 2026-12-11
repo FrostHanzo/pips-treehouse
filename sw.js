@@ -243,7 +243,7 @@ self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);if(u.origin!==self.location.origin)return;
   const p=rel(r.url);if(p===null)return;
-  if(r.mode==='navigate'){
+  if(r.mode==='navigate'&&!/^counts/.test(p)){
     e.respondWith(caches.match('index.html',{cacheName:SHELL_CACHE}).then(m=>m||fetch(r)).catch(()=>fetch(r)));
     return;
   }
