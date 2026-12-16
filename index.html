@@ -592,7 +592,7 @@ body.cvical-on #bgfx{display:none!important}
 <section class="band grade vids screen" id="videos" data-screen="videos"><div class="wrap">
 <span class="tag" style="background:#d6336c">Watch and learn</span>
 <h2>Videos from favorite teachers</h2>
-<p>Hand-picked YouTube channels for learning, plus holiday videos. Videos open on YouTube in a new tab. Grown-ups, please preview first, or use the YouTube Kids app.</p>
+<p>Hand-picked YouTube channels for learning, plus holiday videos. Videos open in YouTube Kids in a new tab (a grown-up sets it up the first time). Some videos for older kids aren't on YouTube Kids; a grown-up can switch to regular YouTube in ⚙️ Settings.</p>
 <div class="row" role="tablist" aria-label="Video type"><button class="seg on" role="tab" aria-selected="true" data-v="learn">Learning videos</button><button class="seg" role="tab" aria-selected="false" data-v="hol">Holiday videos</button><button class="seg" role="tab" aria-selected="false" data-v="read">📖 Read-alongs</button></div>
 <div class="row" id="vgr" aria-label="Grade"><button class="chip on" data-g="all">All grades</button><button class="chip" data-g="K–2">K–2</button><button class="chip" data-g="3–5">3–5</button><button class="chip" data-g="6–8">6–8</button></div>
 <div id="vlist"></div>
@@ -791,8 +791,8 @@ body.cvical-on #bgfx{display:none!important}
 <li>If you install the app or tap “Get ready for offline”, the site's own files (Pip's voice, songs and pictures) are stored on this device so it works without internet. This holds no information about the child. The app checks this website for updates and asks before using a new version.</li>
 <li>You can erase everything at any time with the button below, or by clearing this site's data in the browser.</li></ul>
 <h3>Links to other websites</h3>
-<ul><li>The Videos section links to videos on YouTube. Before any link leaves the site, a "Leaving Pip's Treehouse" screen asks a grown-up to check.</li>
-<li>YouTube has its own privacy rules. Schools may want to use YouTube Kids or their own approved video service.</li></ul>
+<ul><li>The Videos section links to videos on YouTube Kids (or regular YouTube, if a grown-up picks that in ⚙️ Settings). Before any link leaves the site, a "Leaving Pip's Treehouse" screen asks a grown-up to check.</li>
+<li>YouTube has its own privacy rules. Links open in YouTube Kids by default, for schools that allow only that.</li></ul>
 <h3>Laws and school rules</h3>
 <ul><li><b>COPPA</b> (children's online privacy): the site collects no personal information from children (only anonymous counts with no identifiers), so no parental consent is needed.</li>
 <li><b>FERPA</b> (student records): the site creates and receives no student education records.</li>
@@ -857,7 +857,8 @@ body.cvical-on #bgfx{display:none!important}
 <div class="bgopts" id="saveOpts" style="grid-template-columns:1fr 1fr"><button class="bgo sv" data-sv="yes" aria-pressed="false"><i style="display:grid;place-items:center;font-size:22px;border:0">💾</i>Yes, save it</button><button class="bgo sv" data-sv="no" aria-pressed="false"><i style="display:grid;place-items:center;font-size:22px;border:0">🌱</i>No, start fresh</button></div>
 <p class="hint" id="saveNow" style="margin:10px 0 0"></p>
 <div class="row" style="margin-top:12px"><button class="warn" id="setErase">🗑️ Erase everything saved now</button></div></div>
-<div class="stp" data-st="more" role="tabpanel" hidden><h4>CVI and more</h4>
+<div class="stp" data-st="more" role="tabpanel" hidden>
+<h4 style="margin-top:4px">Video links open in</h4><div class="bgopts" id="ytOpts" style="grid-template-columns:1fr 1fr;margin-bottom:14px"><button class="bgo yto" data-yt="kids" aria-pressed="true"><i style="display:grid;place-items:center;font-size:22px;border:0">🧒</i>YouTube Kids</button><button class="bgo yto" data-yt="yt" aria-pressed="false"><i style="display:grid;place-items:center;font-size:22px;border:0">▶️</i>Regular YouTube</button></div>
 <div class="stlinks"><button class="ghost" id="setCvi">👁️ CVI colors and outline settings</button><button class="ghost" id="setA11y">♿ Accessibility</button><button class="ghost" id="setPriv">🔒 Privacy, for grown-ups</button></div></div>
 <div class="row stfoot"><button class="ghost" id="setDone">Done</button></div></div>
 <div id="pvBadge" hidden aria-live="polite"><span>🦉 Getting Pip's voice ready <b>0%</b></span><span class="pvtrack"><i></i></span></div>
@@ -867,7 +868,7 @@ body.cvical-on #bgfx{display:none!important}
 /* fresh start every visit: stars and everything a child makes (owls, treehouse, calendar stickers, weather) are cleared when the site opens. Settings (sound, voice, background, CVI) are kept. */
 /* Saving is optional. pipSave: 'yes' = keep progress and settings on this device; 'no' = start fresh every visit (progress and settings);
    not answered yet = start fresh but keep settings, and ask "Would you like to save your progress?" */
-const PIP_PROG=['pipStars','pipMyOwl','pipOwlFamily','pipTreehouse','pipEvents','pipWeather'],PIP_SETS=['pipBg','pipCVI','pipKVoice','pipRate','pipSfx','pipVoice','pipBuddy','pipCalCVI'];
+const PIP_PROG=['pipStars','pipMyOwl','pipOwlFamily','pipTreehouse','pipEvents','pipWeather'],PIP_SETS=['pipYT','pipBg','pipCVI','pipKVoice','pipRate','pipSfx','pipVoice','pipBuddy','pipCalCVI'];
 let PIP_SAVE=null;try{PIP_SAVE=localStorage.getItem('pipSave')}catch(e){}
 try{if(PIP_SAVE!=='yes')PIP_PROG.forEach(k=>localStorage.removeItem(k));if(PIP_SAVE==='no')PIP_SETS.forEach(k=>localStorage.removeItem(k))}catch(e){}
 /* Anonymous counts (GoatCounter): no cookies, no IDs, nothing about the child. Only "this page/game was opened" style counts.
@@ -1323,20 +1324,23 @@ SONGS.forEach((s,i)=>ACTS['song'+i]={t:s.t,run:el=>songPlayer(el,s)});
 $('#songList').innerHTML=SONGS.map((s,i)=>`<button class="act" data-a="song${i}" style="background:${s.c}"><span class="gr">Grades ${s.g}</span><span class="ic">${s.icon}</span><b>${s.t}</b><span>Sing along · ${s.lines.length} verses</span></button>`).join('');
 
 /* ---------- videos (links out to YouTube) ---------- */
-const YT=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+/* video links open in YouTube Kids by default (many schools allow only that); a grown-up can switch to regular YouTube in Settings */
+let YTK=true;try{YTK=localStorage.getItem('pipYT')!=='yt'}catch(e){}
+const YT=q=>YTK?'https://www.youtubekids.com/search?q='+encodeURIComponent(q):'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const CHN=id=>(YTK?'https://www.youtubekids.com/channel/':'https://www.youtube.com/channel/')+id;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CH=[
-{n:'Jack Hartmann',sub:'Kids Music Channel',g:['K–2'],c:'#e02900',url:'https://www.youtube.com/@jackhartmann',d:'Move-and-learn songs for letters, sounds, counting and sight words. A classroom favorite.',links:[['Letter sounds','Jack Hartmann letter sounds'],['Count to 100','Jack Hartmann count to 100'],['Sight words','Jack Hartmann sight words'],['Brain breaks','Jack Hartmann brain break']]},
-{n:'Laurie Berkner',sub:'The Laurie Berkner Band',g:['K–2'],c:'#ab6400',url:YT('Laurie Berkner Band'),d:'Joyful sing-and-dance songs for little kids, with lots of movement and imagination.',links:[['Educational songs','Laurie Berkner educational music videos'],['Animal songs','Laurie Berkner animal songs'],['Dance songs','Laurie Berkner dance songs']]},
-{n:'Super Simple Songs',sub:'Kids songs and nursery rhymes',g:['K–2'],c:'#177da9',url:'https://www.youtube.com/@SuperSimpleSongs',d:'Gentle, easy-to-sing songs for little learners: counting, seasons, space, feelings, nature and holidays.',links:[['8 Little Planets','v:EO1GV4qUxgE'],['The Seasons Song','v:C_Sc5ZjdfFI'],["We're Going On A Rocket Ship",'v:wE0qcTPGCVs'],['And The Green Grass Grew','v:Nktg1Wjs4l4'],['Mr. Golden Sun','v:hlzvrEfyL2Y'],['ABC songs','Super Simple Songs ABC song'],['Counting songs','Super Simple Songs counting']]},
-{n:'Scratch Garden',sub:'Silly songs that teach',g:['K–2','3–5'],c:'#29843b',url:'https://www.youtube.com/channel/UC8NFs-VWUsyuq4zaYVVMgCQ',d:'Funny animated songs on phonics, grammar, skip counting, science and feelings.',links:[['Phonics','Scratch Garden phonics'],['Skip counting','Scratch Garden skip counting'],['Grammar','Scratch Garden grammar']]},
-{n:"Rock 'N Learn",sub:'Reading, math and science',g:['K–2','3–5'],c:'#1b77cb',url:'https://www.youtube.com/@rocknlearn',d:'Clear lessons with catchy music on reading, math facts, science and more.',links:[['Phonics','Rock N Learn phonics'],['Multiplication','Rock N Learn multiplication'],['Science','Rock N Learn science']]},
-{n:'SciShow Kids',sub:'Why? questions answered',g:['K–2','3–5'],c:'#0a8560',url:'https://www.youtube.com/@scishowkids',d:'Friendly science answers to the questions kids ask, like why birds sing.',links:[['Animals','SciShow Kids animals'],['Weather','SciShow Kids weather'],['Space','SciShow Kids space']]},
-{n:'Crash Course Kids',sub:'Grade-school science',g:['3–5'],c:'#c84d0a',url:'https://www.youtube.com/@crashcoursekids',d:'Short, upbeat science lessons on Earth, habitats, space and engineering.',links:[['Earth science','Crash Course Kids earth science'],['Engineering','Crash Course Kids engineering']]},
-{n:'Nat Geo Kids',sub:'Animals and the world',g:['3–5','6–8'],c:'#a16800',url:YT('Nat Geo Kids'),d:'Animals, nature and places around the world from National Geographic.',links:[['Animal facts','Nat Geo Kids animal facts'],['Geography','Nat Geo Kids geography']]},
-{n:'Khan Academy',sub:'Free lessons for every subject',g:['3–5','6–8'],c:'#0e8367',url:YT('Khan Academy'),d:'Step-by-step lessons, great for math practice and homework help.',links:[['Fractions','Khan Academy fractions'],['Pre-algebra','Khan Academy pre-algebra'],['Grammar','Khan Academy grammar']]},
-{n:'TED-Ed',sub:'Big ideas, animated',g:['6–8'],c:'#e03131',url:'https://www.youtube.com/@TEDEd',d:'Animated lessons on science, history, words and riddles for curious older kids.',links:[['Riddles','TED-Ed riddles'],['Science','TED-Ed science'],['History','TED-Ed history']]},
-{n:'Crash Course',sub:'Middle school and up',g:['6–8'],c:'#5f3dc4',url:'https://www.youtube.com/@crashcourse',d:'Fast-paced courses in history, biology, chemistry and more. Best for older students.',links:[['World history','Crash Course world history'],['Biology','Crash Course biology']]}];
+{n:'Jack Hartmann',sub:'Kids Music Channel',g:['K–2'],c:'#e02900',get url(){return CHN('UCVcQH8A634mauPrGbWs7QlQ')},d:'Move-and-learn songs for letters, sounds, counting and sight words. A classroom favorite.',links:[['Letter sounds','Jack Hartmann letter sounds'],['Count to 100','Jack Hartmann count to 100'],['Sight words','Jack Hartmann sight words'],['Brain breaks','Jack Hartmann brain break']]},
+{n:'Laurie Berkner',sub:'The Laurie Berkner Band',g:['K–2'],c:'#ab6400',get url(){return CHN('UCdM3PE4rfbVahq0GRdRTVOA')},d:'Joyful sing-and-dance songs for little kids, with lots of movement and imagination.',links:[['Educational songs','Laurie Berkner educational music videos'],['Animal songs','Laurie Berkner animal songs'],['Dance songs','Laurie Berkner dance songs']]},
+{n:'Super Simple Songs',sub:'Kids songs and nursery rhymes',g:['K–2'],c:'#177da9',get url(){return CHN('UCLsooMJoIpl_7ux2jvdPB-Q')},d:'Gentle, easy-to-sing songs for little learners: counting, seasons, space, feelings, nature and holidays.',links:[['8 Little Planets','v:EO1GV4qUxgE'],['The Seasons Song','v:C_Sc5ZjdfFI'],["We're Going On A Rocket Ship",'v:wE0qcTPGCVs'],['And The Green Grass Grew','v:Nktg1Wjs4l4'],['Mr. Golden Sun','v:hlzvrEfyL2Y'],['ABC songs','Super Simple Songs ABC song'],['Counting songs','Super Simple Songs counting']]},
+{n:'Scratch Garden',sub:'Silly songs that teach',g:['K–2','3–5'],c:'#29843b',get url(){return CHN('UC8NFs-VWUsyuq4zaYVVMgCQ')},d:'Funny animated songs on phonics, grammar, skip counting, science and feelings.',links:[['Phonics','Scratch Garden phonics'],['Skip counting','Scratch Garden skip counting'],['Grammar','Scratch Garden grammar']]},
+{n:"Rock 'N Learn",sub:'Reading, math and science',g:['K–2','3–5'],c:'#1b77cb',get url(){return CHN('UCExx109KH5msQR0n52ZzyAw')},d:'Clear lessons with catchy music on reading, math facts, science and more.',links:[['Phonics','Rock N Learn phonics'],['Multiplication','Rock N Learn multiplication'],['Science','Rock N Learn science']]},
+{n:'SciShow Kids',sub:'Why? questions answered',g:['K–2','3–5'],c:'#0a8560',get url(){return CHN('UCRFIPG2u1DxKLNuE3y2SjHA')},d:'Friendly science answers to the questions kids ask, like why birds sing.',links:[['Animals','SciShow Kids animals'],['Weather','SciShow Kids weather'],['Space','SciShow Kids space']]},
+{n:'Crash Course Kids',sub:'Grade-school science',g:['3–5'],c:'#c84d0a',get url(){return CHN('UCONtPx56PSebXJOxbFv-2jQ')},d:'Short, upbeat science lessons on Earth, habitats, space and engineering.',links:[['Earth science','Crash Course Kids earth science'],['Engineering','Crash Course Kids engineering']]},
+{n:'Nat Geo Kids',sub:'Animals and the world',g:['3–5','6–8'],c:'#a16800',get url(){return CHN('UCXVCgDuD_QCkI7gTKU7-tpg')},d:'Animals, nature and places around the world from National Geographic.',links:[['Animal facts','Nat Geo Kids animal facts'],['Geography','Nat Geo Kids geography']]},
+{n:'Khan Academy',sub:'Free lessons for every subject',g:['3–5','6–8'],c:'#0e8367',get url(){return CHN('UC4a-Gbdw7vOaccHmFo40b9g')},d:'Step-by-step lessons, great for math practice and homework help.',links:[['Fractions','Khan Academy fractions'],['Pre-algebra','Khan Academy pre-algebra'],['Grammar','Khan Academy grammar']]},
+{n:'TED-Ed',sub:'Big ideas, animated',g:['6–8'],c:'#e03131',get url(){return CHN('UCsooa4yRKGN_zEE8iknghZA')},d:'Animated lessons on science, history, words and riddles for curious older kids.',links:[['Riddles','TED-Ed riddles'],['Science','TED-Ed science'],['History','TED-Ed history']]},
+{n:'Crash Course',sub:'Middle school and up',g:['6–8'],c:'#5f3dc4',get url(){return CHN('UCX6b17PVsYBQ0ip5gyeme-Q')},d:'Fast-paced courses in history, biology, chemistry and more. Best for older students.',links:[['World history','Crash Course world history'],['Biology','Crash Course biology']]}];
 const HOL=[
 {n:'Thanksgiving',m:11,w:'Late November'},{n:'Veterans Day',m:11,w:'November 11'},{n:'Hanukkah',m:12,w:'December'},{n:'Christmas',m:12,w:'December 25'},{n:'Kwanzaa',m:12,w:'December 26 – January 1'},
 {n:'New Year',m:1,w:'January 1'},{n:'Martin Luther King Jr. Day',m:1,w:'Third Monday in January'},{n:'Lunar New Year',m:1,w:'Late January or February'},{n:'Groundhog Day',m:2,w:'February 2'},
@@ -1353,7 +1357,7 @@ const HV={
 "St. Patrick's Day":[[JH,"Happy St. Patrick's Day",'i2r_Y2NN36E'],[JH,'Colors of the Rainbow','_D7XcKDTzI4']],
 'Earth Day':[[JH,'On This Earth','NbbqFyrbHEA'],[JH,'One Earth','hjwGX_y_iuQ'],[SS,'And The Green Grass Grew','Nktg1Wjs4l4'],[SS,'I Love The Mountains','mmjbF3A30eQ'],[SS,'Mr. Golden Sun','hlzvrEfyL2Y']],
 'Halloween':[[JH,'The Happy Halloween Letter Sound Song','cYOBp90CGag'],[JH,'Halloween Count to 100','oEf5ymRl3UI'],[JH,'Count to 10 With My Halloween Friends','hIVls1CwGQ0'],[JH,'The Halloween Move and Groove','d_TaSnExaTw'],[JH,'Pumpkin Man Dance and Freeze','SrtNt-Aexp4'],[SS,'Five Little Pumpkins','trDl36m9pgA'],[SS,'Knock Knock, Trick Or Treat?','4jxcWlq3CBg'],[SS,'Monster Party','4fLTro4RwM4'],[SS,'Baby Shark Halloween','Pm-wT01kDT4']]};
-const WATCH=id=>'https://www.youtube.com/watch?v='+id;
+const WATCH=id=>(YTK?'https://www.youtubekids.com/watch?v=':'https://www.youtube.com/watch?v=')+id;
 /* read-aloud picture books from Storyline Online (SAG-AFTRA Foundation): actors read real books with the pages on screen */
 const RA=[['K–2',[['Room on the Broom','Kate Winslet','qg6KK0iv9QI'],['Stone Soup','Kathy Bates','cmC_MoDmMNw'],['The Three Billy Goats Gruff','Gary Oldman','B0TIeshtX5I'],['The Three Little Pigs and the Somewhat Bad Wolf','Kaia Gerber','bY4FWXqxTlc'],['Too Much Glue','Nicole Byer','5ISKUMy1980'],['So Much Slime','June Squibb','S9IZCjfZxH0'],["Carla's Glasses",'Nicola Coughlan','BYZK4VMxBTI'],['The Rooster Who Would Not Be Quiet!','Anna Sawai','9m1Ui-3Nt_4'],["Ricky, the Rock That Couldn't Roll",'Marissa Bode','iqhBuvcQ1A8'],['Just SNOW Already!','Julianna Margulies','HuEUTaacy_o'],['The Most Magnificent Thing','Olivia Munn','yt_GmmOx06Y'],["Calvin Can't Fly",'Jonathan Pryce','rBAyKweZ2MI'],["That Cat Can't Stay",'Haley Lu Richardson','8yGt87KX5_0'],['Henry and the Buccaneer Bunnies','Jessica Chastain','iN63vWT2ZRI'],["The Magician's Hat",'Alison Brie','kMpJuwsQ4D0']]],
 ['3–5',[['Memoirs of a Hamster','Melanie Lynskey','slJkSLeHXUU'],['The Three Questions','Meryl Streep','uezGdrm9XI8'],['Getting to Know Ruben Plotnick','Zach Braff','hGpFUuJ6MyI'],["Abdul's Story",'Tramell Tillman','W3PUTWCqPBo'],['Professor Nincompoop','Bryan Cranston','UZViXNxFYXE'],['Otters vs. Badgers','Uzo Aduba','n9QmzlVbUbA'],['Going Down Home with Daddy','Jeffrey Wright','qch8dml-p4w']]]];
@@ -1369,6 +1373,8 @@ $('#vlist').innerHTML=h}
 document.querySelectorAll('.seg[data-v]').forEach(b=>b.onclick=()=>{vView=b.dataset.v;document.querySelectorAll('.seg[data-v]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});renderVids()});
 $('#vgr').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;vGrade=b.dataset.g;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));renderVids()};
 renderVids();
+{const marks=()=>document.querySelectorAll('.yto').forEach(b=>{const on=(b.dataset.yt==='kids')===YTK;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});marks();
+$('#ytOpts').onclick=e=>{const b=e.target.closest('.yto');if(!b)return;YTK=b.dataset.yt==='kids';try{localStorage.setItem('pipYT',YTK?'kids':'yt')}catch(x){}marks();renderVids();pipCount('setting/videos-'+(YTK?'kids':'youtube'),'Setting: videos open in '+(YTK?'YouTube Kids':'YouTube'),true)}}
 
 /* ---------- new games ---------- */
 const finishGame=(el,sc,total,id,word='right')=>{el.innerHTML=`<div class="done"><p class="bpic">🦉</p><p class="q">You got ${sc} of ${total} ${word}!</p><p>${sc===total?'Perfect score! Pip is doing a happy dance!':sc>=total*.7?'Great work!':'Nice try! Play again to get even better.'}</p><button class="btn" id="again">Play again</button></div>`;addStar(sc);el.querySelector('#again').onclick=()=>ACTS[id].run(el)};
