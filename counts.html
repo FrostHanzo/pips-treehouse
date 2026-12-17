@@ -97,6 +97,13 @@ main{padding:14px;display:grid;gap:12px;max-width:1100px;margin:0 auto}
 <input id="sKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste their key here">
 <button class="btn" id="sMake">Make link</button>
 <div id="sOut" hidden style="margin-top:12px"><input id="sLink" readonly style="font-size:13px"><button class="ghost" id="sCopy" style="margin-top:8px">Copy link</button> <span class="hint" id="sMsg"></span></div>
+<h2 style="font-size:19px;margin-top:20px">Or send them an app file</h2>
+<p class="hint">Makes a file just for that person. They save it and double-click it to open their counts screen: no setup, no link to type. Works on Windows and Mac computers in Chrome, Edge or Safari.</p>
+<label for="fName">Their name (shown in the app)</label>
+<input id="fName" autocomplete="off" placeholder="For example: Ms. Lee">
+<label for="fKey">Their key</label>
+<input id="fKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a key made just for them">
+<button class="btn" id="fMake">Download app file</button> <span class="hint" id="fMsg"></span>
 <p class="hint" style="margin-top:12px">To stop someone's access, go to GoatCounter → your email → API and click <b>delete</b> next to their key. Their screen stops updating right away. Anyone who has a link can see the counts, so send each link only to the person it's for.</p>
 </div>
 </section>
@@ -122,8 +129,9 @@ main{padding:14px;display:grid;gap:12px;max-width:1100px;margin:0 auto}
 <script>
 const $=s=>document.querySelector(s);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const EMB=window.PC_EMBED||null;
 {const m=new URLSearchParams(location.hash.slice(1));if(m.get('k')){store.set('pcKey',m.get('k'));store.set('pcGuest','1');if(m.get('c'))store.set('pcCode',m.get('c'));history.replaceState(null,'',location.pathname)}}
-let code=store.get('pcCode')||'greninja',key=store.get('pcKey')||'',per=store.get('pcPer')||'today',timer=0,busy=false;
+let code=EMB?EMB.c:(store.get('pcCode')||'greninja'),key=EMB?EMB.k:(store.get('pcKey')||''),per=store.get('pcPer')||'today',timer=0,busy=false;
 
 const SECTION={'':'Home',home:'Home',ela:'Reading & writing',math:'Math',owl:'My owl & treehouse',calendar:'Calendar',cvi:'CVI',puzzles:'Puzzles',songs:'Songs',videos:'Videos'};
 const SETNAME=p=>{const s=p.slice(8);
@@ -196,7 +204,7 @@ async function load(){if(busy||!key)return;busy=true;$('#status').textContent='U
     if(e.auth){showSetup(e.message)}else{$('#err').textContent=e.message;$('#err').hidden=false;$('#status').textContent=''}
   }finally{busy=false}}
 
-function showSetup(msg){$('#dash').hidden=true;$('#setup').hidden=false;$('#kCode').value=code;$('#kForget').hidden=!key;$('#share').hidden=!key||store.get('pcGuest')==='1';
+function showSetup(msg){if(EMB){$('#dash').hidden=false;$('#err').textContent='This app has been turned off or its key no longer works. Ask the person who sent it to you for a new one.';$('#err').hidden=false;$('#status').textContent='';return}$('#dash').hidden=true;$('#setup').hidden=false;$('#kCode').value=code;$('#kForget').hidden=!key;$('#share').hidden=!key||store.get('pcGuest')==='1';
   $('#kErr').textContent=msg||'';$('#kErr').hidden=!msg;$('#kKey').focus()}
 function showDash(){$('#setup').hidden=true;$('#dash').hidden=false;load()}
 $('#kSave').onclick=()=>{const k=$('#kKey').value.trim(),c=$('#kCode').value.trim().toLowerCase().replace(/\.goatcounter\.com.*$/,'').replace(/^https?:\/\//,'');
@@ -208,6 +216,19 @@ $('#kForget').onclick=()=>{key='';store.del('pcKey');$('#kForget').hidden=true;$
 $('#sMake').onclick=()=>{const k=$('#sKey').value.trim();if(!/^[A-Za-z0-9_-]{8,200}$/.test(k)){$('#sMsg').textContent='That does not look like a GoatCounter key.';$('#sOut').hidden=false;$('#sLink').value='';return}
   $('#sLink').value=location.origin+location.pathname+'#c='+encodeURIComponent(code)+'&k='+encodeURIComponent(k);$('#sKey').value='';$('#sMsg').textContent='';$('#sOut').hidden=false;$('#sLink').select()};
 $('#sCopy').onclick=async()=>{const v=$('#sLink').value;if(!v)return;try{await navigator.clipboard.writeText(v);$('#sMsg').textContent='Copied!'}catch(e){$('#sLink').select();$('#sMsg').textContent='Press Ctrl+C to copy.'}};
+if(EMB){$('#gear').hidden=true;if(EMB.n){const s=document.createElement('span');s.textContent='for '+EMB.n;s.style.cssText='font-size:13px;opacity:.8;font-weight:400;margin-left:6px';$('header h1').append(s)}document.title='Pip counts'+(EMB.n?' – '+EMB.n:'')}
+$('#fMake').onclick=async()=>{const k=$('#fKey').value.trim(),n=$('#fName').value.trim().slice(0,40);
+  if(!/^[A-Za-z0-9_-]{8,200}$/.test(k)){$('#fMsg').textContent='That does not look like a GoatCounter key.';return}
+  $('#fMsg').textContent='Making the file…';
+  try{let src=await fetch(location.pathname,{cache:'no-store'}).then(r=>r.text());
+    const base=location.origin+location.pathname.replace(/[^/]*$/,'');
+    src=src.replace(/<link rel="manifest"[^>]*>\n?/,'').replace(/(href|src)="icons\//g,'$1="'+base+'icons/');
+    const emb='<script>window.PC_EMBED='+JSON.stringify({c:code,k,n}).replace(/</g,'\\u003c')+'<\/script>\n';
+    src=src.replace('<script>\nconst $=',emb+'<script>\nconst $=');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([src],{type:'text/html'}));
+    a.download='Pip counts'+(n?' - '+n.replace(/[^\w .-]/g,''):'')+'.html';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+    $('#fKey').value='';$('#fMsg').textContent='Downloaded. Send that file to '+(n||'them')+' only.'}
+  catch(e){$('#fMsg').textContent='Could not make the file. Check the internet and try again.'}};
 $('#gear').onclick=()=>$('#setup').hidden?showSetup():(key&&showDash());
 $('#reload').onclick=()=>load();
 document.querySelectorAll('.per button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.p===per);b.onclick=()=>{per=b.dataset.p;store.set('pcPer',per);
