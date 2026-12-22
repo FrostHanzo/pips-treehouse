@@ -750,7 +750,7 @@ body.cvical-on #bgfx{display:none!important}
 <footer class="band"><div class="wrap">
 <p id="appRow" hidden><button class="appbtn" id="instBtn" hidden>⬇ Install Pip's Treehouse</button><button class="appbtn" id="offBtn">Get ready for offline</button><span id="offStat" role="status" aria-live="polite"></span><span id="iosTip" hidden>On iPad or iPhone: tap Share, then “Add to Home Screen”.</span></p>
 
-<p><b>For grown-ups:</b> Pip's Treehouse is free, with no ads, no accounts and no cookies. It keeps anonymous counts only (visits, installs, which games are played and which settings are picked), with nothing that identifies a child. Saving is optional: you choose whether stars, creations and settings are remembered in this browser or start fresh each visit. <button class="gdlink" id="privBtn">Privacy and safety</button> · <button class="gdlink" id="a11yBtn">Accessibility</button> · <button class="gdlink" id="termsBtn">Terms of use</button></p>
+<p><b>For grown-ups:</b> Pip's Treehouse is free, with no ads, no accounts and no cookies. It keeps anonymous counts only (visits, installs, which games are played and which settings are picked), with nothing that identifies a child. Saving is optional: you choose whether stars, creations and settings are remembered in this browser or start fresh each visit. <a class="gdlink fbLink" hidden target="_blank" rel="noopener noreferrer">💬 Send feedback</a> · <button class="gdlink" id="privBtn">Privacy and safety</button> · <button class="gdlink" id="a11yBtn">Accessibility</button> · <button class="gdlink" id="termsBtn">Terms of use</button></p>
 <p style="font-size:13px"><b>Singing voice:</b> Vocal: Hoshino Hanami by Lotte V, a free <a href="https://github.com/openvpi/DiffSinger">DiffSinger</a> voice, sung with <a href="https://www.openutau.com/">OpenUtau</a>. Hanami sings every song (Slow mode uses a slowed-down copy of the same recording).</p>
 <p style="font-size:13px"><b>Pip's voice credits:</b> Pip talks with the free <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> voice model (Apache-2.0 license), run with <a href="https://github.com/hexgrad/kokoro">kokoro-js</a> and <a href="https://huggingface.co/docs/transformers.js">Transformers.js</a> (Apache-2.0), <a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a> (MIT license) and <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> (GPL-3.0; source code at that link).</p>
 <p style="font-size:13px"><b>Created by Matthew Dornick.</b> © 2026 Matthew Dornick. All rights reserved. Pip's Treehouse™ and Pip the owl are trademarks of Matthew Dornick. Videos in the Videos section belong to their creators and open on YouTube.</p>
@@ -792,6 +792,7 @@ body.cvical-on #bgfx{display:none!important}
 <li>You can erase everything at any time with the button below, or by clearing this site's data in the browser.</li></ul>
 <h3>Links to other websites</h3>
 <ul><li>The Videos section links to videos on YouTube Kids (or regular YouTube, if a grown-up picks that in ⚙️ Settings). Before any link leaves the site, a "Leaving Pip's Treehouse" screen asks a grown-up to check.</li>
+<li>The <b>Send feedback</b> link opens a Google Form for grown-ups (what you like, what needs improvement, new ideas, problems). It doesn't collect email addresses or need a sign-in; please don't include children's names. Google's privacy rules apply there.</li>
 <li>YouTube has its own privacy rules. Links open in YouTube Kids by default, for schools that allow only that.</li></ul>
 <h3>Laws and school rules</h3>
 <ul><li><b>COPPA</b> (children's online privacy): the site collects no personal information from children (only anonymous counts with no identifiers), so no parental consent is needed.</li>
@@ -859,7 +860,7 @@ body.cvical-on #bgfx{display:none!important}
 <div class="row" style="margin-top:12px"><button class="warn" id="setErase">🗑️ Erase everything saved now</button></div></div>
 <div class="stp" data-st="more" role="tabpanel" hidden>
 <h4 style="margin-top:4px">Video links open in</h4><div class="bgopts" id="ytOpts" style="grid-template-columns:1fr 1fr;margin-bottom:14px"><button class="bgo yto" data-yt="kids" aria-pressed="true"><i style="display:grid;place-items:center;font-size:22px;border:0">🧒</i>YouTube Kids</button><button class="bgo yto" data-yt="yt" aria-pressed="false"><i style="display:grid;place-items:center;font-size:22px;border:0">▶️</i>Regular YouTube</button></div>
-<div class="stlinks"><button class="ghost" id="setCvi">👁️ CVI colors and outline settings</button><button class="ghost" id="setA11y">♿ Accessibility</button><button class="ghost" id="setPriv">🔒 Privacy, for grown-ups</button></div></div>
+<div class="stlinks"><a class="ghost fbLink" hidden target="_blank" rel="noopener noreferrer" style="text-decoration:none;text-align:left">💬 Send feedback (for grown-ups)</a><button class="ghost" id="setCvi">👁️ CVI colors and outline settings</button><button class="ghost" id="setA11y">♿ Accessibility</button><button class="ghost" id="setPriv">🔒 Privacy, for grown-ups</button></div></div>
 <div class="row stfoot"><button class="ghost" id="setDone">Done</button></div></div>
 <div id="pvBadge" hidden aria-live="polite"><span>🦉 Getting Pip's voice ready <b>0%</b></span><span class="pvtrack"><i></i></span></div>
 <div id="toast" aria-live="polite"><svg viewBox="0 0 34 38"><use href="#myowl" width="34" height="38"/></svg><span id="toastT">+1 star!</span></div>
@@ -874,6 +875,9 @@ try{if(PIP_SAVE!=='yes')PIP_PROG.forEach(k=>localStorage.removeItem(k));if(PIP_S
 /* Anonymous counts (GoatCounter): no cookies, no IDs, nothing about the child. Only "this page/game was opened" style counts.
    Set PIP_GC_CODE to the GoatCounter site code to switch it on; empty = off. Not counted on localhost or in automated browsers. */
 const PIP_GC_CODE='greninja';
+/* Google Form for feedback (likes, improvements, new ideas, problems). Empty = links hidden. */
+const PIP_FEEDBACK_URL='https://docs.google.com/forms/d/e/1FAIpQLSclK2sgbm9_uD7VQAr7QPxRfBmsYwZhkhXfyW0nWZNTv7jRcA/viewform';
+addEventListener('DOMContentLoaded',()=>{if(PIP_FEEDBACK_URL)document.querySelectorAll('.fbLink').forEach(a=>{a.href=PIP_FEEDBACK_URL;a.hidden=false;a.addEventListener('click',()=>pipCount('feedback/open','Opened the feedback form',true))})});
 window.pipCount=(path,title,ev)=>{try{const q=new URLSearchParams(location.search).has('gctest');
 if(!PIP_GC_CODE||(!q&&(navigator.webdriver||/^(localhost|127\.|\[::1\])/.test(location.hostname))))return;
 const u=new URLSearchParams({p:path,t:title||path,e:ev?'true':'false',rnd:Math.random().toString(36).slice(2)});if(!ev&&document.referrer&&!document.referrer.startsWith(location.origin))u.set('r',document.referrer);
